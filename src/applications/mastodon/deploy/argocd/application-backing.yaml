@@ -1,0 +1,68 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: mastodon-backing
+spec:
+  destination:
+    name: in-cluster
+    namespace: mastodon
+  project: default
+
+  sources:
+    # ================================================================
+    # 1. PostgreSQL (CloudNativePG cluster, needs the cloudnative-pg
+    #    operator from src/applications/cloudnative-pg)
+    # ================================================================
+
+    - path: src/applications/mastodon/deploy/kustomize/database
+      repoURL: https://github.com/nolte/k8s-home-lab.git
+      targetRevision: master
+
+    # ================================================================
+    # 2. Valkey (Redis)
+    # ================================================================
+
+    - repoURL: https://valkey.io/valkey-helm/
+      chart: valkey
+      targetRevision: 0.11.0
+      helm:
+        releaseName: mastodon-valkey
+
+        valuesObject:
+
+          auth:
+            enabled: true
+            usersExistingSecret: "mastodon-secrets"
+            aclUsers:
+              default:
+                permissions: "~* &* +@all"
+                passwordKey: "redis-password"  # Use custom secret key name
+                # Password will be read from secret key "default" (defaults to username)
+              readonly:
+                permissions: "~* -@all +@read +ping +info"
+                passwordKey: "redis-password"  # Use custom secret key name
+
+          # Sidekiq queues and home timelines live here, so persist it.
+          dataStorage:
+            enabled: true
+            requestedSize: 1Gi
+
+          # The ReadWriteOnce volume cannot be attached to old and new
+          # pod at once on another node.
+          deploymentStrategy: Recreate
+
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+
+            limits:
+              cpu: 200m
+              memory: 256Mi
+
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

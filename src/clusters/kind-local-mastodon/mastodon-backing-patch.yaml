@@ -1,0 +1,6 @@
+- op: add
+  path: /spec/sources/-
+  value:
+    path: src/applications/mastodon/deploy/kustomize/media-pvc
+    repoURL: https://github.com/nolte/k8s-home-lab.git
+    targetRevision: master

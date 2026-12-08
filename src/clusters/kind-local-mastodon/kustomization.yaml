@@ -1,0 +1,41 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: argocd
+
+# Minimal Mastodon cluster: plain Argo CD plus these Applications. No seed
+# job, no screenplay workflow, no ingress. See README.md.
+resources:
+  - ../../applications/cloudnative-pg/deploy/argocd
+  - ../../applications/mastodon/deploy/argocd
+
+patches:
+  - path: ../../kustomization-common/deployment-patch.yaml
+    target:
+      group: argoproj.io
+      kind: Application
+      name: .*
+      version: v1alpha1
+
+  # deployment-patch.yaml replaces the whole syncPolicy; the CNPG CRDs are
+  # too large for client-side apply.
+  - path: ../../kustomization-common/deployment-serverside-patch.yaml
+    target:
+      group: argoproj.io
+      kind: Application
+      name: cloudnative-pg
+      version: v1alpha1
+
+  - path: ./mastodon-patch.yaml
+    target:
+      group: argoproj.io
+      kind: Application
+      name: mastodon
+      version: v1alpha1
+
+  - path: ./mastodon-backing-patch.yaml
+    target:
+      group: argoproj.io
+      kind: Application
+      name: mastodon-backing
+      version: v1alpha1

@@ -1,0 +1,24 @@
+# Media volumes for single-node clusters without S3. The chart refuses to
+# create anything but ReadWriteMany claims itself, so these are handed to it
+# as existing claims; on one node ReadWriteOnce is shared by web and sidekiq.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: mastodon-assets
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: mastodon-system
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 5Gi
