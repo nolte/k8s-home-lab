@@ -1,0 +1,5 @@
+mastodon.local {
+	tls internal
+	reverse_proxy /api/v1/streaming* mastodon-streaming:4000
+	reverse_proxy mastodon-web:3000
+}

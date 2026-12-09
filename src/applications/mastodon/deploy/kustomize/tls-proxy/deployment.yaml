@@ -1,0 +1,41 @@
+# TLS termination for clusters without an ingress controller. Mastodon only
+# serves its web UI over https on the local domain, so this binds the node's
+# port 443 (mapped to the host by hack/kind.yaml) with a self-signed
+# certificate.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mastodon-tls-proxy
+spec:
+  replicas: 1
+  # Only one pod can hold the host port.
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: mastodon-tls-proxy
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: mastodon-tls-proxy
+    spec:
+      containers:
+        - name: caddy
+          image: caddy:2.10.2
+          ports:
+            - name: https
+              containerPort: 443
+              hostPort: 443
+          volumeMounts:
+            - name: config
+              mountPath: /etc/caddy
+          resources:
+            requests:
+              cpu: 10m
+              memory: 32Mi
+            limits:
+              memory: 128Mi
+      volumes:
+        - name: config
+          configMap:
+            name: mastodon-tls-proxy

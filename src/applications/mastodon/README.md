@@ -7,8 +7,48 @@ Two Argo CD Applications:
 
 ## Local kind cluster
 
-`src/clusters/kind-local-mastodon` runs this without MinIO, ingress or TLS;
-`task platform:recreate-mastodon` creates the cluster and the secret below.
+`src/clusters/kind-local-mastodon` runs this on plain Argo CD: no ingress
+controller, no MinIO. Media goes to local volumes (`deploy/kustomize/media-pvc`)
+and a Caddy pod (`deploy/kustomize/tls-proxy`) terminates TLS on the node's
+port 443 with a self-signed certificate, because Mastodon serves its web UI
+only over https on the local domain.
+
+The Applications read `master` of this repository, so push changes first.
+
+1. Create the cluster, the `mastodon-secrets` secret and the Applications:
+
+   ```sh
+   task platform:recreate-mastodon
+   ```
+
+2. Wait until everything runs. The `mastodon-db-prepare` job fails a few
+   times while PostgreSQL starts; Argo CD retries it.
+
+   ```sh
+   kubectl -n argocd get applications
+   kubectl -n mastodon get cluster,pods
+   ```
+
+3. Point the local domain at the kind node:
+
+   ```sh
+   echo "127.0.0.1 mastodon.local" | sudo tee -a /etc/hosts
+   ```
+
+4. Create the admin account. The address needs a domain with a real MX
+   record (`mastodon.local` is rejected as unreachable); no mail is sent.
+   The command prints the generated password. The account has to be
+   approved separately, `--confirmed` does not do that.
+
+   ```sh
+   kubectl -n mastodon exec deploy/mastodon-web -- \
+     tootctl accounts create admin --email <address> --confirmed --role Owner
+   kubectl -n mastodon exec deploy/mastodon-web -- \
+     tootctl accounts approve admin
+   ```
+
+5. Open <https://mastodon.local>, accept the certificate warning and log in
+   with the address and password from step 4.
 
 ## Prerequisites
 
