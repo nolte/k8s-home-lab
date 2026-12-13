@@ -38,7 +38,7 @@ spec:
                     port: 8095
     - chart: app-template
       repoURL: https://bjw-s-labs.github.io/helm-charts
-      targetRevision: 5.3.0
+      targetRevision: 5.4.0
       helm:
         releaseName: music-assistant
         parameters: []
@@ -131,7 +131,7 @@ spec:
                   image:
                     # https://www.music-assistant.io/installation/#docker-image
                     repository: ghcr.io/music-assistant/server
-                    tag: 2.10.9
+                    tag: 2.10.16
                   probes:
                     liveness:
                       enabled: true

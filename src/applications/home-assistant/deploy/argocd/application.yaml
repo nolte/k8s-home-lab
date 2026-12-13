@@ -37,7 +37,7 @@ spec:
 
     - chart: app-template
       repoURL: https://bjw-s-labs.github.io/helm-charts
-      targetRevision: 5.3.0
+      targetRevision: 5.4.0
       helm:
         releaseName: home-assistant
         parameters: []
@@ -102,7 +102,7 @@ spec:
                     # https://github.com/home-assistant/addons/blob/master/piper/Dockerfile
                     # https://hub.docker.com/r/rhasspy/wyoming-piper/tags
                     repository: rhasspy/wyoming-piper
-                    tag: 2.5.2
+                    tag: 2.5.6
                   #command: ["/bin/bash"]
                   args:
                   - "--data-dir"
@@ -168,7 +168,7 @@ spec:
                   image:
                     # https://github.com/home-assistant/core/releases
                     repository: ghcr.io/home-assistant/home-assistant
-                    tag: 2026.11.0
+                    tag: 2026.12.2
                   probes:
                     liveness:
                       enabled: true
