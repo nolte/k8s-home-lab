@@ -18,7 +18,13 @@ through it from inside the cluster.
 
 `src/clusters/kind-local-coder` runs this on plain Argo CD without ingress.
 The Coder service is a `NodePort` on 30080, which `hack/kind.yaml` maps to the
-host.
+host. The cluster sets `CODER_ACCESS_URL=http://kind-control-plane:30080`: inside
+the cluster the kind node name resolves through Docker's DNS to the node, on the
+host it needs an `/etc/hosts` entry:
+
+```sh
+echo "127.0.0.1 kind-control-plane" | sudo tee -a /etc/hosts
+```
 
 The Applications read `master` of this repository, so push changes first.
 
@@ -52,7 +58,7 @@ The Applications read `master` of this repository, so push changes first.
    '
    ```
 
-4. Open <http://localhost:30080>, log in and create a workspace from the
+4. Open <http://kind-control-plane:30080>, log in and create a workspace from the
    `kubernetes` template. The first start pulls a large workspace image.
 
 ## Prerequisites

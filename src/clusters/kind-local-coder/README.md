@@ -3,7 +3,8 @@
 Smallest kind setup that runs Coder: plain Argo CD, the `cloudnative-pg`
 operator and `coder` (PostgreSQL plus the Coder chart). No seed job, no
 screenplay workflow, no ingress controller. The dashboard is exposed on
-<http://localhost:30080>.
+<http://kind-control-plane:30080> (needs `127.0.0.1 kind-control-plane` in
+`/etc/hosts`).
 
 ```sh
 task platform:recreate-coder

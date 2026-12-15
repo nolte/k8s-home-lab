@@ -5,3 +5,12 @@
   value:
     type: NodePort
     httpNodePort: "30080"
+
+# Access URL that both sides resolve: inside the cluster the kind node name
+# resolves through Docker's DNS to the node, which serves the node port; on
+# the host an /etc/hosts entry maps it to 127.0.0.1 (see README.md).
+- op: add
+  path: /spec/sources/1/helm/valuesObject/coder/env/-
+  value:
+    name: CODER_ACCESS_URL
+    value: http://kind-control-plane:30080
