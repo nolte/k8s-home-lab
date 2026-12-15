@@ -1,0 +1,7 @@
+# No ingress controller: expose the dashboard on node port 30080, which
+# hack/kind.yaml maps to the host.
+- op: replace
+  path: /spec/sources/1/helm/valuesObject/coder/service
+  value:
+    type: NodePort
+    httpNodePort: "30080"

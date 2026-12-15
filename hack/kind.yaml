@@ -30,3 +30,6 @@ nodes:
     hostPort: 30900
   - containerPort: 30152
     hostPort: 30152
+  # coder dashboard (src/clusters/kind-local-coder)
+  - containerPort: 30080
+    hostPort: 30080

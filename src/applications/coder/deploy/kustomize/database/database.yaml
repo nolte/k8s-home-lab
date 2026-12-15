@@ -1,0 +1,27 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: coder-postgresql
+  namespace: coder
+
+spec:
+  instances: 1
+
+  # No `secret` given: CNPG generates `coder-postgresql-app`
+  # (keys username/password/uri), which Coder consumes.
+  bootstrap:
+    initdb:
+      database: coder
+      owner: coder
+
+  storage:
+    size: 2Gi
+
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+
+    limits:
+      cpu: 500m
+      memory: 512Mi

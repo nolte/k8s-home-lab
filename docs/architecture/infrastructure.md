@@ -74,6 +74,7 @@ Cluster name: `smart-home-dev`
 |---------|---------|
 | kind-local-dev | General local development |
 | kind-local-llm | Local LLM testing |
+| kind-local-coder | Coder remote development environments |
 | dev-kind-powerdns | PowerDNS development |
 | testing-e2e-ingress | E2E ingress testing |
 

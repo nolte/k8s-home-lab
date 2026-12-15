@@ -1,0 +1,34 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: argocd
+
+# Minimal Coder cluster: plain Argo CD plus these Applications. No seed
+# job, no screenplay workflow, no ingress. See README.md.
+resources:
+  - ../../applications/cloudnative-pg/deploy/argocd
+  - ../../applications/coder/deploy/argocd
+
+patches:
+  - path: ../../kustomization-common/deployment-patch.yaml
+    target:
+      group: argoproj.io
+      kind: Application
+      name: .*
+      version: v1alpha1
+
+  # deployment-patch.yaml replaces the whole syncPolicy; the CNPG CRDs are
+  # too large for client-side apply.
+  - path: ../../kustomization-common/deployment-serverside-patch.yaml
+    target:
+      group: argoproj.io
+      kind: Application
+      name: cloudnative-pg
+      version: v1alpha1
+
+  - path: ./coder-patch.yaml
+    target:
+      group: argoproj.io
+      kind: Application
+      name: coder
+      version: v1alpha1

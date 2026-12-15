@@ -1,0 +1,70 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: coder
+spec:
+  destination:
+    name: in-cluster
+    namespace: coder
+  project: default
+
+  sources:
+    # ================================================================
+    # 1. PostgreSQL (CloudNativePG cluster, needs the cloudnative-pg
+    #    operator from src/applications/cloudnative-pg)
+    # ================================================================
+
+    - path: src/applications/coder/deploy/kustomize/database
+      repoURL: https://github.com/nolte/k8s-home-lab.git
+      targetRevision: master
+
+    # ================================================================
+    # 2. Coder
+    # ================================================================
+
+    - repoURL: https://helm.coder.com/v2
+      chart: coder
+      targetRevision: 2.40.1
+      helm:
+        releaseName: coder
+
+        valuesObject:
+          coder:
+            env:
+              # CNPG generates `coder-postgresql-app`; its `uri` key holds
+              # the complete connection URL.
+              - name: CODER_PG_CONNECTION_URL
+                valueFrom:
+                  secretKeyRef:
+                    name: coder-postgresql-app
+                    key: uri
+
+              - name: CODER_TELEMETRY_ENABLE
+                value: "false"
+
+            # CODER_ACCESS_URL is left unset: the chart then uses
+            # http://coder.coder.svc.cluster.local, which the workspace
+            # agents reach from inside the cluster.
+
+            service:
+              type: ClusterIP
+
+            ingress:
+              enable: false
+
+            resources:
+              requests:
+                cpu: 250m
+                memory: 512Mi
+
+              limits:
+                cpu: "2"
+                memory: 2Gi
+
+  # Coder restarts until the database accepts connections.
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
