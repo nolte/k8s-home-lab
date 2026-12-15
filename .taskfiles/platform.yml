@@ -114,6 +114,23 @@ tasks:
         kustomize build {{.GIT_ROOT}}/src/clusters/kind-local-coder --load-restrictor LoadRestrictionsNone \
           | kubectl apply -n argocd -f -
 
+  coder-template-push:
+    desc: Push the versioned Coder template (needs CODER_SESSION_TOKEN).
+    requires:
+      vars: [CODER_SESSION_TOKEN]
+    vars:
+      TEMPLATE: '{{.TEMPLATE | default "kubernetes"}}'
+      POD:
+        sh: kubectl -n coder get pod -l app.kubernetes.io/name=coder -o jsonpath='{.items[0].metadata.name}'
+    cmds:
+      - kubectl -n coder exec {{.POD}} -- rm -rf /tmp/template-{{.TEMPLATE}}
+      - kubectl -n coder cp {{.GIT_ROOT}}/src/applications/coder/templates/{{.TEMPLATE}} {{.POD}}:/tmp/template-{{.TEMPLATE}}
+      - |
+        kubectl -n coder exec {{.POD}} -- env \
+          CODER_URL=http://localhost:8080 \
+          CODER_SESSION_TOKEN="{{.CODER_SESSION_TOKEN}}" \
+          coder templates push {{.TEMPLATE}} -d /tmp/template-{{.TEMPLATE}} --yes
+
   serviceset:
     cmds:
     - |
