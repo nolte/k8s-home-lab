@@ -1,0 +1,13 @@
+---
+# Workspace pods and their volumes. The Coder service account manages them
+# through the Role the chart creates (coder.serviceAccount.workspaceNamespaces).
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: coder-workspaces
+---
+# Target for what workspaces deploy themselves, e.g. with skaffold.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: coder-dev

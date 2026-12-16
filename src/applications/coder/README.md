@@ -41,25 +41,34 @@ The Applications read `master` of this repository, so push changes first.
    kubectl -n coder get cluster,pods
    ```
 
-3. Create the admin account and the Kubernetes template. Workspaces run as
-   pods in the `coder` namespace, which the chart's service account may
-   manage.
+3. Create the admin account (skip if it exists):
 
    ```sh
-   kubectl -n coder exec deploy/coder -- sh -c '
-     coder login http://localhost:8080 \
-       --first-user-username admin \
-       --first-user-email admin@example.com \
-       --first-user-password "<password>" \
-       --first-user-trial=false
-     coder templates init --id kubernetes /tmp/kubernetes
-     coder templates push kubernetes -d /tmp/kubernetes \
-       --variable use_kubeconfig=false --variable namespace=coder --yes
-   '
+   kubectl -n coder exec deploy/coder -- coder login http://localhost:8080 \
+     --first-user-username admin \
+     --first-user-email admin@example.com \
+     --first-user-password "<password>" \
+     --first-user-trial=false
    ```
 
-4. Open <http://kind-control-plane:30080>, log in and create a workspace from the
-   `kubernetes` template. The first start pulls a large workspace image.
+4. Push the `portfolio` template from
+   [`templates/portfolio`](templates/portfolio). It needs an API token:
+   create one under *Account → Tokens* in the dashboard, or with
+   `kubectl -n coder exec deploy/coder -- coder tokens create` right after
+   step 3.
+
+   ```sh
+   CODER_SESSION_TOKEN=<token> task platform:coder-template-push
+   ```
+
+   Edit the template in this repository, not in the dashboard: the next push
+   replaces dashboard edits. Workspaces run as pods in the `coder-workspaces`
+   namespace and may deploy to `coder-dev`; see the template's README.
+
+5. Open <http://kind-control-plane:30080>, log in and create a workspace from the
+   `portfolio` template and pick the repository. The first start pulls a large
+   workspace image. To push, run `gh auth login` once in the workspace with a
+   personal access token; the login stays on the workspace's state volume.
 
 ## Prerequisites
 

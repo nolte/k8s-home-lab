@@ -42,6 +42,12 @@ spec:
               - name: CODER_TELEMETRY_ENABLE
                 value: "false"
 
+              # Workspaces push with a personal access token (`gh auth
+              # login`). Coder's built-in GitHub app only gets read access
+              # and its token would answer git's prompt with a 403 on push.
+              - name: CODER_EXTERNAL_AUTH_GITHUB_DEFAULT_PROVIDER_ENABLE
+                value: "false"
+
             # CODER_ACCESS_URL is left unset: the chart then uses
             # http://coder.coder.svc.cluster.local, which the workspace
             # agents reach from inside the cluster.
@@ -52,6 +58,13 @@ spec:
             ingress:
               enable: false
 
+            # Workspaces run in coder-workspaces (see the portfolio
+            # template); the chart creates the Role and RoleBinding the
+            # Coder service account needs there.
+            serviceAccount:
+              workspaceNamespaces:
+                - name: coder-workspaces
+
             resources:
               requests:
                 cpu: 250m
@@ -60,6 +73,14 @@ spec:
               limits:
                 cpu: "2"
                 memory: 2Gi
+
+    # ================================================================
+    # 3. Workspace namespaces and the workspace service account
+    # ================================================================
+
+    - path: src/applications/coder/deploy/kustomize/workspaces
+      repoURL: https://github.com/nolte/k8s-home-lab.git
+      targetRevision: master
 
   # Coder restarts until the database accepts connections.
   syncPolicy:
