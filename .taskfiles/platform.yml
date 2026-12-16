@@ -119,7 +119,7 @@ tasks:
     requires:
       vars: [CODER_SESSION_TOKEN]
     vars:
-      TEMPLATE: '{{.TEMPLATE | default "kubernetes"}}'
+      TEMPLATE: '{{.TEMPLATE | default "portfolio"}}'
       POD:
         sh: kubectl -n coder get pod -l app.kubernetes.io/name=coder -o jsonpath='{.items[0].metadata.name}'
     cmds:

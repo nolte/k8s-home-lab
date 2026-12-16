@@ -51,8 +51,8 @@ The Applications read `master` of this repository, so push changes first.
      --first-user-trial=false
    ```
 
-4. Push the `kubernetes` template from
-   [`templates/kubernetes`](templates/kubernetes). It needs an API token:
+4. Push the `portfolio` template from
+   [`templates/portfolio`](templates/portfolio). It needs an API token:
    create one under *Account → Tokens* in the dashboard, or with
    `kubectl -n coder exec deploy/coder -- coder tokens create` right after
    step 3.
@@ -62,11 +62,13 @@ The Applications read `master` of this repository, so push changes first.
    ```
 
    Edit the template in this repository, not in the dashboard: the next push
-   replaces dashboard edits. Workspaces run as pods in the `coder` namespace,
-   the only one the chart's service account may manage.
+   replaces dashboard edits. Workspaces run as pods in the `coder-workspaces`
+   namespace and may deploy to `coder-dev`; see the template's README.
 
 5. Open <http://kind-control-plane:30080>, log in and create a workspace from the
-   `kubernetes` template. The first start pulls a large workspace image.
+   `portfolio` template and pick the repository. The first start pulls a large
+   workspace image. To push, run `gh auth login` once in the workspace with a
+   personal access token; the login stays on the workspace's state volume.
 
 ## Prerequisites
 
