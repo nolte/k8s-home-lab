@@ -61,4 +61,4 @@ You can use the task alias `task mkdocs:start`, for starting the mkdocs server f
 * For Bootstrapping take a look to [nolte/ansible_playbook-baseline-online-server](https://github.com/nolte/ansible_playbook-baseline-online-server#start-ssh-agent)
 * For Install k3s [nolte/ansible_playbook-baseline-k3s](https://github.com/nolte/ansible_playbook-baseline-k3s)
 * [nolte/helm-charts-repo](https://github.com/nolte/helm-charts-repo/) as Classic Helm Chart Repository.
-* [nolte/taskfiles](https://github.com/nolte/taskfiles), collection of reusable task.
+* [nolte/taskfiles](https://github.com/nolte/taskfiles), collection of reusable task.  
