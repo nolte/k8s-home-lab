@@ -31,6 +31,9 @@
       description: 'Yet another regex',
       managerFilePatterns: [
         '/src/applications/.*/deploy/argocd/application.*\\.yaml/',
+        // Helm values files loaded by the Applications via $values.
+        '/src/applications/.+/deploy/values/.+\\.ya?ml$/',
+        '/src/clusters/.+/values/.+\\.ya?ml$/',
       ],
       matchStrings: [
         'repository:\\s?"?(?<depName>[^\\s"]*)"?\\s*?tag:\\s?"?(?<currentValue>[^\\s"]*)"?',
