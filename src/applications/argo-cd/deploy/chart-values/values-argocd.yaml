@@ -12,7 +12,7 @@ repoServer:
       command:
         - sh
         - "-c"
-      image: alpine:3.19
+      image: alpine:3.25
       name: download-tools-kustomize
       volumeMounts:
         - mountPath: /custom-tools
@@ -22,7 +22,7 @@ repoServer:
       command:
         - sh
         - "-c"
-      image: alpine:3.19
+      image: alpine:3.25
       name: download-tools-helm
       volumeMounts:
         - mountPath: /custom-tools

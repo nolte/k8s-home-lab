@@ -21,7 +21,7 @@ spec:
     spec:
       containers:
         - name: caddy
-          image: caddy:2.10.2
+          image: caddy:2.11.9
           ports:
             - name: https
               containerPort: 443

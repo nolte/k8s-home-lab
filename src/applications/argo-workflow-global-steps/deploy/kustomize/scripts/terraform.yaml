@@ -49,7 +49,7 @@ spec:
         envFrom:
           - configMapRef:
               name: tf-static-endpoints
-        image: hashicorp/terraform:1.1.8
+        image: hashicorp/terraform:1.17.3
         source: |
           set -o errexit
           set -o pipefail

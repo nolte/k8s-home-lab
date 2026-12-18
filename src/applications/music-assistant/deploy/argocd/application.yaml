@@ -131,7 +131,7 @@ spec:
                   image:
                     # https://www.music-assistant.io/installation/#docker-image
                     repository: ghcr.io/music-assistant/server
-                    tag: 2.10.16
+                    tag: 2.11.0
                   probes:
                     liveness:
                       enabled: true

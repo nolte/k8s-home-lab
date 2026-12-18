@@ -16,7 +16,7 @@ data "helm_template" "argocd" {
   repository       = "https://argoproj.github.io/argo-helm"
   chart            = "argo-cd"
   # renovate: datasource=helm depName=argo-cd registryUrl=https://argoproj.github.io/argo-helm
-  version          = "7.7.7"
+  version          = "10.20.12"
   namespace        = "argocd"
   validate         = false
   create_namespace = true

@@ -102,7 +102,7 @@ spec:
                     # https://github.com/home-assistant/addons/blob/master/piper/Dockerfile
                     # https://hub.docker.com/r/rhasspy/wyoming-piper/tags
                     repository: rhasspy/wyoming-piper
-                    tag: 2.5.6
+                    tag: 2.5.7
                   #command: ["/bin/bash"]
                   args:
                   - "--data-dir"
