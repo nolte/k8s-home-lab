@@ -5,10 +5,10 @@ metadata:
 spec:
   entrypoint: exec
   synchronization:
-    semaphore:
-      configMapKeyRef:
-        name: synchronization-config
-        key: workflow
+    semaphores:
+      - configMapKeyRef:
+          name: synchronization-config
+          key: workflow
   arguments:
     parameters:
       - name: configmapname
