@@ -35,7 +35,7 @@ generate "versions" {
       required_providers {
         netbox = {
           source = "e-breuninger/netbox"
-          version = "4.2.0"
+          version = "6.0.1"
         }
       }
     }

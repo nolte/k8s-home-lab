@@ -26,11 +26,11 @@ generate "versions" {
       required_providers {
         kubernetes = {
           source  = "hashicorp/kubernetes"
-          version = "2.31.0"
+          version = "3.6.0"
         }
         pass = {
           source = "digipost/pass"
-          version = "1.7.1"
+          version = "2.1.2"
         }
       }
     }

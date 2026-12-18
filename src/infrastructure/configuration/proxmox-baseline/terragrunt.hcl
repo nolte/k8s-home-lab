@@ -28,7 +28,7 @@ generate "versions" {
       required_providers {
         pass = {
           source = "digipost/pass"
-          version = "1.7.1"
+          version = "2.1.2"
         }
 
         proxmox = {

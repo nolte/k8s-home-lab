@@ -62,7 +62,7 @@ generate "versions" {
         }
         harbor = {
           source = "goharbor/harbor"
-          version = "3.10.6"
+          version = "3.13.0"
         }
       }
     }

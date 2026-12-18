@@ -45,7 +45,7 @@ generate "versions" {
       required_providers {
         powerdns = {
           source  = "pan-net/powerdns"
-          version = "1.4.1"
+          version = "1.5.0"
         }
       }
     }

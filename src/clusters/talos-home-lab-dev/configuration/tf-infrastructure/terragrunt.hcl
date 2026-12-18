@@ -52,19 +52,19 @@ generate "versions" {
         }
         talos = {
           source  = "siderolabs/talos"
-          version = "0.6.1"
+          version = "0.12.0"
         }
         kubernetes = {
           source  = "hashicorp/kubernetes"
-          version = "2.31.0"
+          version = "3.6.0"
         }
         restapi = {
           source  = "Mastercard/restapi"
-          version = "1.20.0"
+          version = "3.0.1"
         }
         netbox = {
           source = "e-breuninger/netbox"
-          version = "3.10.0"
+          version = "6.0.1"
         }
       }
     }
