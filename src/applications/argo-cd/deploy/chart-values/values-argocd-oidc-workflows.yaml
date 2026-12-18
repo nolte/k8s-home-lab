@@ -3,6 +3,10 @@ configurationWorkflows:
   post-install:
     type: terragrunt
     workflow: true
+    # Periodic reconcile: applies config changes from git and reverts drift.
+    schedules:
+      - "52 * * * *"
+    timezone: Europe/Berlin
     terraform:
       action: apply
     extraSourceElements:
