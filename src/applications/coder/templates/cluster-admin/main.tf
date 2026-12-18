@@ -35,7 +35,9 @@ locals {
     "helm-charts-repo",
   ]
 
-  image = "ghcr.io/nolte/vscode-devcontainers/devops:latest"
+  # Pinned by digest: every start runs the same image, in admin mode with
+  # the cluster-admin token. Renovate updates the digest.
+  image = "ghcr.io/nolte/vscode-devcontainers/devops:latest@sha256:599fbe421bd66df627b4d86e2aec593a43d9a5f87e9d3e239f0dcead86bd0a15"
 
   # access parameter -> service account of the pod (admin-rbac.yaml).
   service_accounts = {
@@ -63,18 +65,29 @@ locals {
   ]
 
   # Claude Code asks before every command that changes the cluster, also in
-  # admin mode. Merged into the user settings on every start.
+  # admin mode. Merged into the user settings on every start. The rules match
+  # command prefixes only: `kubectl -n x delete ...` (flags before the verb)
+  # or raw API calls are not covered. A convenience gate, not a security
+  # boundary; that is the read-only default.
+  argocd_mutating = [
+    "app sync", "app delete", "app set", "app unset", "app rollback",
+    "app terminate-op", "app patch", "app create", "app edit",
+  ]
   claude_ask = [
-    for cmd in [
+    for cmd in concat([
       "kubectl apply", "kubectl create", "kubectl delete", "kubectl edit",
       "kubectl patch", "kubectl replace", "kubectl scale", "kubectl rollout",
       "kubectl drain", "kubectl cordon", "kubectl uncordon", "kubectl taint",
       "kubectl label", "kubectl annotate", "kubectl set", "kubectl exec",
-      "kubectl cp", "kubectl debug",
+      "kubectl cp", "kubectl debug", "kubectl run", "kubectl expose",
+      "kubectl attach", "kubectl port-forward", "kubectl autoscale",
+      "kubectl auth reconcile", "kubectl certificate",
       "helm install", "helm upgrade", "helm uninstall", "helm rollback",
-      "argocd app sync", "argocd app delete", "argocd app set",
-      "argocd app rollback", "argocd app terminate-op",
-    ] : "Bash(${cmd}:*)"
+      ],
+      # In the workspace argocd only works in core mode (`argocd --core ...`).
+      [for c in local.argocd_mutating : "argocd ${c}"],
+      [for c in local.argocd_mutating : "argocd --core ${c}"],
+    ) : "Bash(${cmd}:*)"
   ]
 
   labels = {
@@ -176,11 +189,13 @@ resource "coder_agent" "main" {
     # helm and the other asdf tools.
     cp "$HOME/.tool-versions" "$HOME/.tool-versions.image"
     mkdir -p "$HOME/.config/chezmoi"
-    cat > "$HOME/.config/chezmoi/chezmoi.toml" <<CHEZMOI
-    sourceDir = "$vol/chezmoi"
+    # Quoted heredoc: the shell expands nothing. Profile fields are user
+    # input, jsonencode makes them valid TOML basic strings.
+    cat > "$HOME/.config/chezmoi/chezmoi.toml" <<'CHEZMOI'
+    sourceDir = "${local.state}/chezmoi"
     [data]
-      git_name = "${data.coder_workspace_owner.me.full_name != "" ? data.coder_workspace_owner.me.full_name : data.coder_workspace_owner.me.name}"
-      git_email = "${data.coder_workspace_owner.me.email}"
+      git_name = ${jsonencode(data.coder_workspace_owner.me.full_name != "" ? data.coder_workspace_owner.me.full_name : data.coder_workspace_owner.me.name)}
+      git_email = ${jsonencode(data.coder_workspace_owner.me.email)}
     CHEZMOI
     (
       if [ -d "$vol/chezmoi/.git" ]; then
@@ -369,6 +384,19 @@ resource "kubernetes_persistent_volume_claim_v1" "state" {
   }
 }
 
+# Exists only while the workspace runs, like the Deployment.
+resource "kubernetes_secret_v1" "agent_token" {
+  count = data.coder_workspace.me.start_count
+  metadata {
+    name      = "coder-${data.coder_workspace.me.id}-agent-token"
+    namespace = local.namespace
+    labels    = local.labels
+  }
+  data = {
+    token = coder_agent.main.token
+  }
+}
+
 resource "kubernetes_deployment_v1" "main" {
   count = data.coder_workspace.me.start_count
   depends_on = [
@@ -413,11 +441,18 @@ resource "kubernetes_deployment_v1" "main" {
         container {
           name              = "dev"
           image             = local.image
-          image_pull_policy = "Always"
+          image_pull_policy = "IfNotPresent"
           command           = ["sh", "-c", coder_agent.main.init_script]
+          # From a Secret: the Deployment spec is readable for `view`
+          # (cluster-reader), secrets are not.
           env {
-            name  = "CODER_AGENT_TOKEN"
-            value = coder_agent.main.token
+            name = "CODER_AGENT_TOKEN"
+            value_from {
+              secret_key_ref {
+                name = kubernetes_secret_v1.agent_token[0].metadata[0].name
+                key  = "token"
+              }
+            }
           }
           env {
             name  = "HOME"
