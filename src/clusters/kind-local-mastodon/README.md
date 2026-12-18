@@ -6,7 +6,7 @@ and `mastodon`. No seed job, no screenplay workflow, no ingress controller,
 no S3.
 
 ```sh
-task platform:recreate-mastodon
+task mastodon:recreate
 ```
 
 Setup steps and access to the web UI:

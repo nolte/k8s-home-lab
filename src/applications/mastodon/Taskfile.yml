@@ -1,0 +1,49 @@
+---
+version: '3'
+
+# Mastodon tasks, included from the root Taskfile as `mastodon:`.
+# Cluster lifecycle (kind, Argo CD bootstrap) stays in `platform:`.
+
+tasks:
+
+  recreate:
+    desc: Recreate a minimal kind cluster with Argo CD and Mastodon only.
+    cmds:
+      - task: :platform:recreate-base
+      - task: secrets
+      - task: serviceset
+
+  serviceset:
+    desc: Apply the CloudNativePG and Mastodon Applications to the current cluster (kind overlay, needs Argo CD).
+    cmds:
+      - |
+        kustomize build {{.GIT_ROOT}}/src/clusters/kind-local-mastodon --load-restrictor LoadRestrictionsNone \
+          | kubectl apply -n argocd -f -
+
+  secrets:
+    desc: Create the mastodon namespace and its secret, unless the secret exists.
+    cmds:
+      - |
+        kubectl create namespace mastodon --dry-run=client -o yaml | kubectl apply -f -
+        if kubectl -n mastodon get secret mastodon-secrets >/dev/null 2>&1; then
+          echo "secret mastodon/mastodon-secrets exists, keeping it"
+          exit 0
+        fi
+
+        # VAPID needs a P-256 key pair, urlsafe base64 of the raw key bytes
+        # (same format as `rake mastodon:webpush:generate_vapid_key`).
+        key="$(mktemp)"
+        openssl ecparam -name prime256v1 -genkey -noout -out "$key"
+        vapid_private="$(openssl ec -in "$key" -outform DER 2>/dev/null | tail -c +8 | head -c 32 | base64 -w0 | tr '/+' '_-')"
+        vapid_public="$(openssl ec -in "$key" -pubout -outform DER 2>/dev/null | tail -c 65 | base64 -w0 | tr '/+' '_-')"
+        rm -f "$key"
+
+        kubectl create secret generic mastodon-secrets \
+          -n mastodon \
+          --from-literal=secret-key-base="$(openssl rand -hex 64)" \
+          --from-literal=vapid-private-key="$vapid_private" \
+          --from-literal=vapid-public-key="$vapid_public" \
+          --from-literal=are-primary-key="$(openssl rand -hex 32)" \
+          --from-literal=are-deterministic-key="$(openssl rand -hex 32)" \
+          --from-literal=are-derivation-salt="$(openssl rand -hex 32)" \
+          --from-literal=redis-password="$(openssl rand -hex 32)"
