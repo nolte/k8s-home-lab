@@ -5,7 +5,7 @@ Rest API for the Vacuum Cleaner
 <!--description-end-->
 
 <!--header-start-->
-**Deployment:** [koalazak/rest980](https://hub.docker.com/r/koalazak/rest980) *wrapper from the [bjw-s/helm-charts](https://github.com/bjw-s/helm-charts/tree/main/charts/library/common) common chart*  
+**Deployment:** [koalazak/rest980](https://hub.docker.com/r/koalazak/rest980) *wrapper from the [bjw-s/helm-charts](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template) app-template chart*  
 **Web:** [koalazak/rest980](https://github.com/koalazak/rest980)  
 <!--header-end-->
 

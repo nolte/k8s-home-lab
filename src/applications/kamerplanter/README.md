@@ -36,3 +36,4 @@ kubectl create secret generic kamerplanter-secrets \
     --from-literal=FERNET_KEY=$(python3 -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())") \
     --from-literal=ERASURE_TOMBSTONE_SALT=$(openssl rand -hex 32) \
     --from-literal=INTERNAL_SERVICE_TOKEN=$(openssl rand -hex 32)
+```
