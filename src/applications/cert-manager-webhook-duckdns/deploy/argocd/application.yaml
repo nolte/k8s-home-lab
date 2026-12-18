@@ -19,18 +19,8 @@ spec:
       targetRevision: "v1.2.3"
       helm:
         releaseName: cert-manager-webhook-duckdns
-        valuesObject:
-          fullnameOverride: cert-manager-webhook-duckdns
-          clusterIssuer:
-            email: no-replay@local
-            staging:
-              create: true
-            production:
-              create: true
-          secret:
-            existingSecret: true
-            existingSecretName: duckdns-token
-
+        valueFiles:
+          - $values/src/applications/cert-manager-webhook-duckdns/deploy/values/cert-manager-webhook-duckdns.yaml
     - chart: external-secrets-manifests
       repoURL: https://nolte.github.io/helm-charts-repo/
       targetRevision: 2.0.0
@@ -47,3 +37,6 @@ spec:
                 - key: third-party-services/duckdns.org/api
                   name: token
                   property: token
+    - repoURL: https://github.com/nolte/k8s-home-lab.git
+      targetRevision: master
+      ref: values

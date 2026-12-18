@@ -1,0 +1,3 @@
+speaker:
+  # required for services on controllplane
+  ignoreExcludeLB: true

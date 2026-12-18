@@ -1,0 +1,14 @@
+installCRDs: true
+extraArgs:
+  # Needed for bug: https://github.com/cert-manager/cert-manager/issues/5515#issuecomment-1479054700
+  - --enable-certificate-owner-ref=true
+  - --dns01-recursive-nameservers-only
+  - --dns01-recursive-nameservers=8.8.8.8:53,1.1.1.1:53
+ingressShim:
+  defaultIssuerName: selfsigned-cluster-issuer
+  defaultIssuerKind: ClusterIssuer
+  defaultIssuerGroup: cert-manager.io
+prometheus:
+  enabled: true
+  servicemonitor:
+    enabled: true

@@ -1,0 +1,9 @@
+httpProxy:
+  create: false
+  fqdn: vault.smart-home.k8sservices.local
+  tls:
+    secretName: cert-manager/wildcard-duckdns-org-tls
+  routes:
+    - services:
+        - name: vault
+          port: 8200

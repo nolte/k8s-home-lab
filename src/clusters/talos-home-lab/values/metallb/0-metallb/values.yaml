@@ -1,0 +1,13 @@
+controller:
+  resources:
+    limits:
+      memory: 256Mi
+    requests:
+      cpu: 25m
+      memory: 64Mi
+speaker:
+  resources:
+    limits:
+      memory: 1Gi
+    requests:
+      memory: 500Mi

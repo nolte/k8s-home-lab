@@ -1,0 +1,3 @@
+httpProxy:
+  create: true
+  fqdn: music.just-a-lab.duckdns.org

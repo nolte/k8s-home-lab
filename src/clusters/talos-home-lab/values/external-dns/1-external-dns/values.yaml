@@ -1,0 +1,15 @@
+domainFilters:
+  - just-a-lab.duckdns.org
+extraArgs:
+  pihole-api-version: 6
+pihole:
+  secretName: pihole-config
+  server: http://pihole-web.pihole.svc
+provider: pihole
+resources:
+  limits:
+    memory: 256Mi
+  requests:
+    cpu: 25m
+    memory: 64Mi
+txtOwnerId: smart-home-02

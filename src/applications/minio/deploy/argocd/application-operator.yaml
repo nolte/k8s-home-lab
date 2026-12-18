@@ -9,26 +9,14 @@ spec:
     name: in-cluster
     namespace: operators
   project: default
-  source:
-    chart: minio-operator
-    helm:
-      releaseName: minio-operator
-      values: |
-        tenants: []
-        console:
-          ingress:
-            enabled: false
-            labels: {}
-            annotations:
-              ingress.kubernetes.io/force-ssl-redirect: "true"
-              kubernetes.io/tls-acme: "true"
-            tls:
-              - hosts:
-                  - minio-console.smart-home.k8sservices.local
-                secretName: minio-tls
-            host: minio-console.smart-home.k8sservices.local
-            path: /
-
-
-    repoURL: https://operator.min.io/
-    targetRevision: 4.3.7
+  sources:
+    - chart: minio-operator
+      helm:
+        releaseName: minio-operator
+        valueFiles:
+          - $values/src/applications/minio/deploy/values/minio-operator.yaml
+      repoURL: https://operator.min.io/
+      targetRevision: 4.3.7
+    - repoURL: https://github.com/nolte/k8s-home-lab.git
+      targetRevision: master
+      ref: values

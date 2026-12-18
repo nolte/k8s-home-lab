@@ -1,0 +1,33 @@
+controllers:
+  arangodb:
+    containers:
+      main:
+        resources:
+          limits:
+            # chart default; the base application sets a higher limit
+            cpu: "1"
+            memory: 512Mi
+          requests:
+            cpu: 50m
+            memory: 128Mi
+#   backend:
+#     containers:
+#       main:
+#         # Image upload decodes the photo in-memory (Pillow quality assessment);
+#         # a few-MB JPEG balloons to 100+ MB decoded, so the tuned 256Mi limit
+#         # OOMKilled the backend (exitCode 137) on upload. Raise to 2Gi.
+#         resources:
+#           limits:
+#             memory: "2Gi"
+#           requests:
+#             cpu: "100m"
+#             memory: "512Mi"
+#   frontend:
+#     containers:
+#       main:
+#         resources:
+#           limits:
+#             memory: "256Mi"
+#           requests:
+#             cpu: "25m"
+#             memory: "64Mi"

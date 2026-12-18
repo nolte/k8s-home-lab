@@ -1,0 +1,15 @@
+httpProxy:
+  create: true
+  fqdn: kamerplanter.just-a-lab.duckdns.org
+  routes:
+    - services:
+        - name: kamerplanter-frontend
+          port: 80
+    - conditions:
+        - prefix: /api
+      enableWebsockets: true
+      services:
+        - name: kamerplanter-frontend
+          port: 80
+  tls:
+    secretName: cert-manager/wildcard-duckdns-org-tls

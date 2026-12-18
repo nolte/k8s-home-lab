@@ -1,0 +1,23 @@
+# MetalLB exposes Envoy; no hostPorts on the nodes.
+envoy:
+  useHostPort:
+    http: false
+    https: false
+  service:
+    type: LoadBalancer
+    externalTrafficPolicy: Local
+    annotations:
+      metallb.universe.tf/address-pool: production-public-ips
+  resources:
+    limits:
+      memory: 512Mi
+    requests:
+      cpu: 100m
+      memory: 128Mi
+contour:
+  resources:
+    limits:
+      memory: 256Mi
+    requests:
+      cpu: 25m
+      memory: 64Mi

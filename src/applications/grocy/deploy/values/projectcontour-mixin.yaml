@@ -1,0 +1,9 @@
+httpProxy:
+  create: false
+  fqdn: grocy.smart-home.k8sservices.local
+  routes:
+    - services:
+        - name: grocy
+          port: 80
+  tls:
+    secretName: cert-manager/wildcard-duckdns-org-tls

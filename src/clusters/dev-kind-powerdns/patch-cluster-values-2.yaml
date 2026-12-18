@@ -1,0 +1,9 @@
+# Appends this cluster's Helm values for sources[2] of an Application:
+# src/clusters/dev-kind-powerdns/values/<app name>/2-<release>/*.yaml, loaded in
+# lexical order after the application's own values files.
+- op: add
+  path: /spec/sources/2/helm/valueFiles/-
+  value: $values/src/clusters/dev-kind-powerdns/values/$ARGOCD_APP_NAME/2-*/*.yaml
+- op: add
+  path: /spec/sources/2/helm/ignoreMissingValueFiles
+  value: true

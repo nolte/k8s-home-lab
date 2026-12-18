@@ -1,0 +1,13 @@
+controllers:
+  main:
+    containers:
+      main:
+        resources:
+          limits:
+            memory: 128Mi
+          requests:
+            cpu: 10m
+            memory: 32Mi
+service:
+  main:
+    type: LoadBalancer

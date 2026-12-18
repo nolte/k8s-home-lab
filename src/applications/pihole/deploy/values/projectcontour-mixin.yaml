@@ -1,0 +1,10 @@
+httpProxy:
+  create: false
+  fqdn: pihole.smart-home.k8sservices.local
+  routes:
+    - enableWebsockets: false
+      services:
+        - name: pihole-web
+          port: 80
+  tls:
+    secretName: cert-manager/wildcard-duckdns-org-tls

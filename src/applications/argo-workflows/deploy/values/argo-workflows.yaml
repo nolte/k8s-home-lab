@@ -1,0 +1,18 @@
+controller:
+  extraEnv:
+    - name: ARGO_EXECUTOR_PLUGINS
+      value: 'true'
+  workflowDefaults:
+    spec:
+      serviceAccountName: argo-workflows-executer
+  workflowNamespaces:
+    - argo
+fullnameOverride: argo-workflows
+#argoworkflows:
+#  controller:
+#    containerRuntimeExecutor: k8sapi
+server:
+  clusterWorkflowTemplates:
+    enabled: true
+  extraArgs:
+    - --auth-mode=server

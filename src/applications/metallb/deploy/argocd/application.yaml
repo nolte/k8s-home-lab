@@ -7,14 +7,15 @@ spec:
     name: in-cluster
     namespace: metallb-system
   project: default
-  source:
-    helm:
-      releaseName: metallb
-      valuesObject:
-        speaker:
-          # required for services on controllplane
-          ignoreExcludeLB: true
-    chart: metallb
-    repoURL: https://metallb.github.io/metallb
-    targetRevision: 0.16.2
+  sources:
+    - helm:
+        releaseName: metallb
+        valueFiles:
+          - $values/src/applications/metallb/deploy/values/metallb.yaml
+      chart: metallb
+      repoURL: https://metallb.github.io/metallb
+      targetRevision: 0.16.2
     # https://github.com/bitnami/charts/blob/master/bitnami/metallb/values.yaml
+    - repoURL: https://github.com/nolte/k8s-home-lab.git
+      targetRevision: master
+      ref: values

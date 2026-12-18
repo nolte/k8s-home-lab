@@ -1,0 +1,10 @@
+controllers:
+  main:
+    containers:
+      main:
+        resources:
+          limits:
+            memory: 256Mi
+          requests:
+            cpu: 25m
+            memory: 64Mi

@@ -17,5 +17,7 @@ spec:
         releaseName: cert-wildcard
         valueFiles:
           - values-contour-tls-delegate.yaml
-        valuesObject:
-          dnsName: please.change.me.local
+          - $values/src/applications/cert-wildcard/deploy/values/cert-wildcard.yaml
+    - repoURL: https://github.com/nolte/k8s-home-lab.git
+      targetRevision: master
+      ref: values

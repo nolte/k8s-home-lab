@@ -7,40 +7,16 @@ spec:
     name: in-cluster
     namespace: csi-proxmox
   project: default
-  source:
-    chart: proxmox-csi-plugin
-    repoURL: ghcr.io/sergelogvinov/charts
-    targetRevision: 0.5.17
+  sources:
+    - chart: proxmox-csi-plugin
+      repoURL: ghcr.io/sergelogvinov/charts
+      targetRevision: 0.5.17
 
-    helm:
-      releaseName: proxmox-csi-plugin
+      helm:
+        releaseName: proxmox-csi-plugin
       # https://github.com/sergelogvinov/proxmox-csi-plugin
-      valuesObject:
-        # tbd
-        existingConfigSecret: proxmox-csi-plugin
-        # config:
-        #   clusters:
-        #     - url: https://192XXXX:8006/api2/json
-        #       insecure: true
-        #       token_id: "kubernetes-csi@pve!csi"
-        #       token_secret: "XXXXX"
-        #       region: pve
-        # Define storage classes
-        nodeSelector:
-          node-role.kubernetes.io/control-plane: ""
-        tolerations:
-          - key: node-role.kubernetes.io/control-plane
-            effect: NoSchedule
-        # See https://pve.proxmox.com/wiki/Storage
-        storageClass:
-          - name: proxmox-data-xfs
-            storage: local-lvm
-            reclaimPolicy: Delete
-            fstype: xfs
-            annotations:
-              storageclass.kubernetes.io/is-default-class: "true"
-          - name: proxmox-data
-            storage: local-lvm
-            reclaimPolicy: Delete
-            fstype: ext4
-            cache: writethrough
+        valueFiles:
+          - $values/src/applications/proxmox-csi-plugin/deploy/values/proxmox-csi-plugin.yaml
+    - repoURL: https://github.com/nolte/k8s-home-lab.git
+      targetRevision: master
+      ref: values

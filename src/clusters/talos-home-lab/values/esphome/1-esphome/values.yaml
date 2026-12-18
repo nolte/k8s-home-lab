@@ -1,0 +1,19 @@
+controllers:
+  main:
+    containers:
+      gitsync:
+        resources:
+          limits:
+            memory: 128Mi
+          requests:
+            cpu: 10m
+            memory: 32Mi
+      main:
+        resources:
+          limits:
+            memory: 1Gi
+          requests:
+            cpu: 100m
+            memory: 256Mi
+# initContainers.gitsync.env[1].value (replaces the list, check the base):
+#   git@github.com:nolte/esphome-configs.git

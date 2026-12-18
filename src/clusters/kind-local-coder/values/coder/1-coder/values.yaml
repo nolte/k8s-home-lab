@@ -1,0 +1,22 @@
+coder:
+  # Helm replaces lists: this repeats the application's env and appends
+  # CODER_ACCESS_URL.
+  env:
+    - name: CODER_PG_CONNECTION_URL
+      valueFrom:
+        secretKeyRef:
+          key: uri
+          name: coder-postgresql-app
+    - name: CODER_TELEMETRY_ENABLE
+      value: 'false'
+    # Access URL that both sides resolve: inside the cluster the kind node
+    # name resolves through Docker's DNS to the node, which serves the node
+    # port; on the host an /etc/hosts entry maps it to 127.0.0.1 (see
+    # README.md).
+    - name: CODER_ACCESS_URL
+      value: http://kind-control-plane:30080
+  # No ingress controller: expose the dashboard on node port 30080, which
+  # hack/kind.yaml maps to the host.
+  service:
+    type: NodePort
+    httpNodePort: '30080'

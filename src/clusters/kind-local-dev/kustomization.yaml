@@ -19,14 +19,15 @@ patches:
       kind: Application
       name: .*
       version: v1alpha1
-
-
+  # deployment-patch.yaml replaces the whole syncPolicy: restore
+  # ServerSideApply for apps whose CRDs are too large for client-side apply.
   - path: ../../kustomization-common/deployment-serverside-patch.yaml
     target:
       group: argoproj.io
       kind: Application
-      name: external-secrets
+      name: (cloudnative-pg|external-secrets|monitoring)
       version: v1alpha1
+
 
   - path: ./esphome-workflows-only-patch.yaml
     target:

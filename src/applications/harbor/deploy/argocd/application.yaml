@@ -11,16 +11,8 @@ spec:
     - helm:
         releaseName: projectcontour-mixin
         parameters: []
-        values: |-
-          httpProxy:
-            create: false
-            fqdn: harbor.smart-home.k8sservices.local
-            tls:
-              secretName: cert-manager/wildcard-duckdns-org-tls
-            routes:
-            - services:
-              - name: harbor
-                port: 80
+        valueFiles:
+          - $values/src/applications/harbor/deploy/values/projectcontour-mixin.yaml
       path: charts/stable/projectcontour-mixin/
       repoURL: https://github.com/nolte/helm-charts-repo.git
       targetRevision: main
@@ -30,66 +22,14 @@ spec:
       helm:
         releaseName: argo-workflow-mixin
         parameters: []
-        values: |-
-          cmTfStaticEndpoints:
-            create: true
-          role:
-            tfState:
-              create: false
-              name: argo-workflows-execution
-            type: ClusterRole
-            vaultInjector:
-              create: false
-              name: argo-workflows-execution
-          roleBinding:
-            tfState:
-              create: true
-            type: Role
-            vaultInjector:
-              create: true
-          serviceAccount:
-            create: true
-          configurationWorkflows:
-            post-install:
-              type: terragrunt
-              workflow: true
-              # Periodic reconcile: applies config changes from git and reverts drift.
-              schedules:
-                - "32 * * * *"
-              timezone: Europe/Berlin
-              terraform:
-                action: apply
-              extraEnv:
-                - name: HARBOR_USERNAME
-                  value: admin
-                - name: HARBOR_URL
-                  value: http://harbor.harbor.svc:80
-                - name: HARBOR_PASSWORD
-                  valueFrom:
-                    secretKeyRef:
-                      name: harbor-core
-                      key: HARBOR_ADMIN_PASSWORD
-              extraSourceElements:
-                - "source /vault/secrets/keycloak"
-                - "export CURRENT_DIR=$(pwd)"
-                - "cd /src/src/applications/keycloak/configuration/baseline"
-                - "terragrunt init"
-                - "terraform init"
-                - "cd $CURRENT_DIR"
-              extraAnnotations:
-                # Load a Secret for Terraform State file access
-                vault.hashicorp.com/agent-inject-secret-keycloak: secrets-tf/services/IdentityAccessManagement/users/admin
-                vault.hashicorp.com/agent-inject-template-keycloak: |
-                  {{- with secret "secrets-tf/services/IdentityAccessManagement/users/admin" -}}
-                  export KEYCLOAK_USER={{ .Data.data.username }}
-                  export KEYCLOAK_PASSWORD={{ .Data.data.password }}
-                  {{- end }}
-              source:
-                repo: https://github.com/nolte/k8s-home-lab.git
-                path: ./src/applications/harbor/configuration/baseline
-                revision: master
+        valueFiles:
+          - $values/src/applications/harbor/deploy/values/argo-workflow-mixin.yaml
     - helm:
         parameters: []
+        valueFiles: []
       chart: harbor
       repoURL: https://helm.goharbor.io
       targetRevision: 1.20.0
+    - repoURL: https://github.com/nolte/k8s-home-lab.git
+      targetRevision: master
+      ref: values

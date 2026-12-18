@@ -1,0 +1,8 @@
+clusterIssuer:
+  email: nolte07@gmail.com
+resources:
+  limits:
+    memory: 128Mi
+  requests:
+    cpu: 10m
+    memory: 32Mi

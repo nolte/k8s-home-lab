@@ -1,0 +1,9 @@
+expose:
+  ingress:
+    hosts:
+      core: harbor.dev44-just-homestyle.duckdns.org
+      notary: notary.dev44-just-homestyle.duckdns.org
+  tls:
+    enabled: false
+  type: clusterIP
+externalURL: https://harbor.dev44-just-homestyle.duckdns.org

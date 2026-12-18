@@ -1,0 +1,9 @@
+httpProxy:
+  create: false
+  fqdn: forecastle.smart-home.k8sservices.local
+  routes:
+    - services:
+        - name: forecastle
+          port: 80
+  tls:
+    secretName: cert-manager/wildcard-duckdns-org-tls

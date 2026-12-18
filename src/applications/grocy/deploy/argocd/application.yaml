@@ -4,7 +4,7 @@ metadata:
   name: grocy
   finalizers:
     # The default behaviour is foreground cascading deletion
-    - resources-finalizer.argocd.argoproj.io
+  - resources-finalizer.argocd.argoproj.io
   #annotations:
   #  argocd.argoproj.io/sync-wave: "-33"
 spec:
@@ -17,63 +17,17 @@ spec:
     repoURL: https://github.com/nolte/helm-charts-repo.git
     targetRevision: main
     helm:
-     releaseName: projectcontour-mixin
-     parameters:
-       - name: httpProxy.create
-         value: "false"
-       - name: httpProxy.fqdn
-         value: grocy.smart-home.k8sservices.local
-     valuesObject:
-       httpProxy:
-         create: false
-         fqdn: grocy.smart-home.k8sservices.local
-         tls:
-           secretName: cert-manager/wildcard-duckdns-org-tls
-         routes:
-           - services:
-             - name: grocy
-               port: 80
-
+      releaseName: projectcontour-mixin
+      parameters: []
+      valueFiles:
+      - $values/src/applications/grocy/deploy/values/projectcontour-mixin.yaml
   - chart: app-template
     repoURL: https://bjw-s-labs.github.io/helm-charts
     targetRevision: 5.4.0
     helm:
       releaseName: grocy
-      valuesObject:
-        service:
-          main:
-            controller: main
-            ports:
-              http:
-                port: 80
-        controllers:
-          main:
-            type: deployment
-            annotations:
-              reloader.stakater.com/auto: "true"
-            containers:
-              main:
-                ports:
-                - containerPort: 80
-
-                env:
-                  - name: "TZ"
-                    value: "Europe/Berlin"
-                  - name: "GROCY_CURRENCY"
-                    value: "EUR"
-
-                # https://docs.linuxserver.io/images/docker-grocy/
-                image:
-                  repository: ghcr.io/linuxserver/grocy
-                  tag: "latest"
-                  pullPolicy: Always
-        persistence:
-          config:
-            enabled: true
-            type: persistentVolumeClaim
-            accessMode: ReadWriteOnce
-            size: 2Gi
-            advancedMounts:
-              main: # the controller with the "main" identifier
-                main:
-                  - path: /config
+      valueFiles:
+      - $values/src/applications/grocy/deploy/values/grocy.yaml
+  - repoURL: https://github.com/nolte/k8s-home-lab.git
+    targetRevision: master
+    ref: values
