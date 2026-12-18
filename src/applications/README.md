@@ -1,41 +1,49 @@
 # Applications
 
 <!--intro-start-->
-This subdirectory will give the Structure for all used Application/Services, and the Configuration.
+This directory contains every application and service deployed in the homelab, together with its configuration.
 <!--intro-end-->
-
 
 ## Application Structure
 
 <!--structure-description-start-->
-We try to find a Reuseable folder structure, for handle different kindes of Services, with the same tooling.
+All applications follow one reusable folder layout, so different kinds of services can be handled with the same tooling.
 <!--structure-description-end-->
 
-
 <!--structure-start-->
+```text
+📁 [application]                # All sources required for one application
+├─📁 configuration              # (optional) Post-deployment configuration, mostly Terraform/Terragrunt
+│ ├─📁 baseline                 # Base configuration of the application
+│ ├─📁 modules                  # (optional) Application-specific Terraform modules
+│ └─📁 ...                      # (optional) Additional configuration stacks, e.g. fineconf
+├─📁 deploy                     # Kubernetes manifests
+│ ├─📁 argocd                   # ArgoCD Application(s) that deploy the application to a cluster
+│ │ ├─📝 application*.yaml      # One or more ArgoCD Application manifests
+│ │ └─📦 kustomization.yaml     #
+│ ├─📁 kustomize                # (optional) Application-specific manifests
+│ │ ├─📦 kustomization.yaml     #
+│ │ └─📝 ...                    #
+│ └─📁 chart                    # (optional) Local wrapper Helm chart
+│   └─📝 Chart.yaml             #
+├─📁 workflows                  # (optional) Argo WorkflowTemplates for operating the application
+├─📁 image                      # (optional) Sources for building a custom container image
+│ └─📝 Dockerfile               #
+├─📁 scripts                    # (optional) Helper scripts
+└─📝 README.md                  # (optional) Application-specific documentation
 ```
-📁 [application]             # Folder with Required Sources for the Application
-├─📁 configuration           # (optional) Sources for configure the Application, mostly with Terraform
-| ├─📁 baseline              # The Base Configuration from the Application
-| ├─📁 modules               # (optional) Strucuture for Application Specific Terraform Modules
-| └─📁 ...                   # additional config scripts
-|─📁 deploy                  # Folder with k8s manifests
-| |─📁 argocd                # ArgoCD manifests, required for Deploy the Application to K8S Cluster.
-| | |─📝 application.yaml    #
-| | └─📦 kustomization.yaml  #
-| |─📁 kustomize             # (optional) Place for Application Specific Manifests.
-| | |─📦 kustomization.yaml  #
-| | └─📝 ...                 #
-| |─📁 image                 # (optional) Required files for crate a Image.
-| | └─📝 Dockerfile          #
-└─📝 README.md               # The Application Specific Readme, used as Service Documentation.
-```
+
+| **Folder**                | **Description**                                                                                                                                                                                            |
+|---------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `configuration`           | Scripts that configure and bootstrap the service after deployment, mostly Terraform/Terragrunt stacks executed as post-deployment hooks with [Argo Workflows](https://argoproj.github.io/argo-workflows/). |
+| `configuration/baseline`  | The base configuration every installation of the application gets.                                                                                                                                       |
+| `configuration/modules`   | Terraform modules used only by this application.                                                                                                                                                           |
+| `deploy`                  | Everything needed to deploy the application to a cluster.                                                                                                                                                  |
+| `deploy/argocd`           | A [Kustomize](https://github.com/kubernetes-sigs/kustomize) project with the ArgoCD Application manifests (`application.yaml`, or `application-<part>.yaml` when the app is split into several parts).      |
+| `deploy/kustomize`        | Additional manifests that the upstream Helm chart does not provide, referenced by an ArgoCD Application.                                                                                                   |
+| `deploy/chart`            | A local wrapper Helm chart, used when the upstream chart needs dependencies or extra templates.                                                                                                            |
+| `workflows`               | [Argo WorkflowTemplates](https://argoproj.github.io/argo-workflows/workflow-templates/) for recurring operational tasks of the application, e.g. firmware builds or ArgoCD application management.         |
+| `image`                   | A `Dockerfile` and related sources for building a custom container image.                                                                                                                                  |
+| `scripts`                 | Helper scripts used by the application or its configuration.                                                                                                                                               |
+| `README.md`               | The application-specific documentation.                                                                                                                                                                    |
 <!--structure-end-->
-
-
-| **Folder**      | **Description**                                                                                                                                                                                                                            |
-|-----------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `configuration` | This Structure will be contains all required Scripts for Configure and Bootstrap the Service. Mostly use Terraform/Terragrount Scripts, executed as Post Deployment Hook with [Argo Workflow](https://argoproj.github.io/argo-workflows/). |
-| `deploy`        | Subdirectory with Deployment Relevant Structures/Elements.                                                                                                                                                                                 |
-| `deploy/argocd` | A [kustomization](https://github.com/kubernetes-sigs/kustomize) Project for bring the Application to a Cluster, used ArgoCD as Deployment Tool.                                                                                        |
-| `workflows`     |                                                                                                                                                                                                                                            |
