@@ -10,19 +10,9 @@ spec:
   sources:
   - helm:
       releaseName: projectcontour-mixin
-      parameters:
-        - name: httpProxy.create
-          value: "false"
-      values: |-
-        httpProxy:
-          create: false
-          fqdn: forecastle.smart-home.k8sservices.local
-          tls:
-            secretName: cert-manager/wildcard-duckdns-org-tls
-          routes:
-          - services:
-            - name: forecastle
-              port: 80
+      parameters: []
+      valueFiles:
+      - $values/src/applications/stakater-forecastle/deploy/values/projectcontour-mixin.yaml
     path: charts/stable/projectcontour-mixin/
     repoURL: https://github.com/nolte/helm-charts-repo.git
     targetRevision: main
@@ -37,3 +27,6 @@ spec:
     chart: forecastle
     repoURL: https://stakater.github.io/stakater-charts
     targetRevision: 2.1.4
+  - repoURL: https://github.com/nolte/k8s-home-lab.git
+    targetRevision: master
+    ref: values

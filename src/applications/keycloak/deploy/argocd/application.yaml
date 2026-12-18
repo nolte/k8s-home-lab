@@ -12,70 +12,17 @@ spec:
   sources:
     - helm:
         releaseName: projectcontour-mixin
-        parameters:
-          - name: httpProxy.create
-            value: "false"
-          - name: httpProxy.fqdn
-            value: keycloak.smart-home.k8sservices.local
-        values: |-
-          httpProxy:
-            create: false
-            fqdn: keycloak.smart-home.k8sservices.local
-            tls:
-              secretName: cert-manager/wildcard-duckdns-org-tls
-            routes:
-            - services:
-              - name: keycloak
-                port: 80
+        parameters: []
+        valueFiles:
+          - $values/src/applications/keycloak/deploy/values/projectcontour-mixin.yaml
       path: charts/stable/projectcontour-mixin/
       repoURL: https://github.com/nolte/helm-charts-repo.git
       targetRevision: main
     - helm:
         releaseName: argo-workflow-mixin
         parameters: []
-        values: |-
-          cmTfStaticEndpoints:
-            create: true
-          role:
-            tfState:
-              create: false
-              name: argo-workflows-execution
-            type: ClusterRole
-            vaultInjector:
-              create: false
-              name: argo-workflows-execution
-          roleBinding:
-            tfState:
-              create: true
-            type: Role
-            vaultInjector:
-              create: true
-          serviceAccount:
-            create: true
-          configurationWorkflows:
-            post-install:
-              type: terragrunt
-              workflow: true
-              # Periodic reconcile: applies config changes from git and reverts drift.
-              schedules:
-                - "17 * * * *"
-              timezone: Europe/Berlin
-              terraform:
-                action: apply
-              extraSourceElements:
-                - "source /vault/secrets/keycloak"
-              extraAnnotations:
-                # Load a Secret for Terraform State file access
-                vault.hashicorp.com/agent-inject-secret-keycloak: secrets-tf/services/IdentityAccessManagement/users/admin
-                vault.hashicorp.com/agent-inject-template-keycloak: |
-                  {{- with secret "secrets-tf/services/IdentityAccessManagement/users/admin" -}}
-                  export KEYCLOAK_USER={{ .Data.data.username }}
-                  export KEYCLOAK_PASSWORD={{ .Data.data.password }}
-                  {{- end }}
-              source:
-                repo: https://github.com/nolte/k8s-home-lab.git
-                path: ./src/applications/keycloak/configuration/baseline
-                revision: master
+        valueFiles:
+          - $values/src/applications/keycloak/deploy/values/argo-workflow-mixin.yaml
       path: charts/stable/argo-workflow-mixin/
       repoURL: https://github.com/nolte/helm-charts-repo.git
       targetRevision: main
@@ -119,3 +66,6 @@ spec:
       path: charts/stable/external-secrets-manifests/
       repoURL: https://github.com/nolte/helm-charts-repo.git
       targetRevision: main
+    - repoURL: https://github.com/nolte/k8s-home-lab.git
+      targetRevision: master
+      ref: values

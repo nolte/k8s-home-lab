@@ -1,25 +1,13 @@
 # The PreSync db:prepare job fails until the database from mastodon-backing
 # accepts connections; deployment-patch.yaml dropped the retry, restore it.
-- op: add
-  path: /spec/syncPolicy/retry
-  value:
-    limit: 10
-    backoff:
-      duration: 30s
-      factor: 2
-      maxDuration: 5m
+  - op: add
+    path: /spec/syncPolicy/retry
+    value:
+      limit: 10
+      backoff:
+        duration: 30s
+        factor: 2
+        maxDuration: 5m
 
 # No S3 in this cluster: media goes to the volumes that
 # mastodon-backing-patch.yaml adds.
-- op: replace
-  path: /spec/sources/0/helm/valuesObject/mastodon/s3
-  value:
-    enabled: false
-- op: add
-  path: /spec/sources/0/helm/valuesObject/mastodon/pvc
-  value:
-    enabled: true
-    assets:
-      existingClaim: mastodon-assets
-    system:
-      existingClaim: mastodon-system

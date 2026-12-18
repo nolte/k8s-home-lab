@@ -1,0 +1,10 @@
+fullnameOverride: cert-manager-webhook-duckdns
+clusterIssuer:
+  email: no-replay@local
+  staging:
+    create: true
+  production:
+    create: true
+secret:
+  existingSecret: true
+  existingSecretName: duckdns-token

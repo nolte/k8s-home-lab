@@ -1,0 +1,5 @@
+projectContour:
+  enabled: true
+  httpProxy:
+    create: true
+    fqdn: minio.dev44-just-homestyle.duckdns.org

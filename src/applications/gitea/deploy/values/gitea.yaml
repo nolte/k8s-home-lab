@@ -1,0 +1,13 @@
+gitea:
+  admin:
+    existingSecret: gitea-admin-secret
+  config:
+    server:
+      ROOT_URL: "https://gitea.dev44-just-homestyle.duckdns.org"
+  oauth:
+    - name: "MyAwesomeGiteaOAuth"
+      existingSecret: gitea-oauth
+      provider: "openidConnect"
+      autoDiscoverUrl: https://keycloak.dev44-just-homestyle.duckdns.org/realms/devops-services/.well-known/openid-configuration
+      groupClaimName: groups
+      adminGroup: /platform-super-users/gitea-admin-users

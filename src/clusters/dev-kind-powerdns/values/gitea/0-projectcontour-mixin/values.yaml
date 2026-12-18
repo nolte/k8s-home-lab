@@ -1,0 +1,3 @@
+httpProxy:
+  create: true
+  fqdn: gitea.dev44-just-homestyle.duckdns.org

@@ -15,44 +15,16 @@ spec:
       targetRevision: 2.0.0
       helm:
         releaseName: external-secrets-manifests
-        valuesObject:
-          secretstore:
-            create: false
-            serviceAccount:
-              create: false
-          secrets:
-            pdns-access:
-              data:
-                - key: services/dns/users/root
-                  name: pdns_api_key
-                  property: token
-
-    - # https://artifacthub.io/packages/helm/bitnami/external-dns
-      chart: external-dns
+        valueFiles:
+          - $values/src/applications/external-dns/deploy/values/external-secrets-manifests.yaml
+      # https://artifacthub.io/packages/helm/bitnami/external-dns
+    - chart: external-dns
       repoURL: registry-1.docker.io/bitnamicharts
       targetRevision: 9.0.3
       helm:
         releaseName: external-dns
-        valuesObject:
-          global:
-            security:
-              allowInsecureImages: true
-          # image:
-          #   registry: gcr.io
-          #   repository: k8s-staging-external-dns/external-dns
-          #   #tag: 0.16.1-debian-12-r5
-          #   digest: "sha256:6bc072a532e1e29c02b45298a4570b8af6a353e82373dacc4a9b8cf6855e0201"
-          #   # /@sha256:6bc072a532e1e29c02b45298a4570b8af6a353e82373dacc4a9b8cf6855e0201
-          pdns:
-            apiUrl: http://powerdns.powerdns.svc
-            secretName: pdns-access
-
-          provider: pdns
-          txtOwnerId: "play-external-dns"
-          domainFilters:
-            - "dev44-just-homestyle.duckdns.org"
-            - "smart-home.k8sservices.local"
-          sources:
-            - contour-httpproxy
-            - ingress
-            - service
+        valueFiles:
+          - $values/src/applications/external-dns/deploy/values/external-dns.yaml
+    - repoURL: https://github.com/nolte/k8s-home-lab.git
+      targetRevision: master
+      ref: values

@@ -8,17 +8,14 @@ spec:
     namespace: projectcontour
   project: default
   sources:
-    - repoURL: https://projectcontour.github.io/helm-charts
-      chart: contour
-      targetRevision: 0.9.0
-      helm:
+    - helm:
         releaseName: contour
-        # Defaults live in a values file, not in valuesObject: valuesObject
-        # outranks valueFiles, so the cluster values files appended by
-        # src/clusters/<cluster>/patch-cluster-values.yaml could not
-        # override it.
+        parameters: []
         valueFiles:
-          - $values/src/applications/project-contour/deploy/values/values.yaml
+          - $values/src/applications/project-contour/deploy/values/contour.yaml
+      repoURL: https://projectcontour.github.io/helm-charts
+      targetRevision: 0.9.0
+      chart: contour
     - repoURL: https://github.com/nolte/k8s-home-lab.git
       targetRevision: master
       ref: values

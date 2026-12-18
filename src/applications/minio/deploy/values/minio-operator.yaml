@@ -1,0 +1,14 @@
+tenants: []
+console:
+  ingress:
+    enabled: false
+    labels: {}
+    annotations:
+      ingress.kubernetes.io/force-ssl-redirect: "true"
+      kubernetes.io/tls-acme: "true"
+    tls:
+      - hosts:
+          - minio-console.smart-home.k8sservices.local
+        secretName: minio-tls
+    host: minio-console.smart-home.k8sservices.local
+    path: /

@@ -39,3 +39,9 @@ patches:
       kind: Application
       name: mastodon-backing
       version: v1alpha1
+  - path: ./patch-cluster-values-0.yaml
+    target:
+      group: argoproj.io
+      kind: Application
+      name: (mastodon)
+      version: v1alpha1

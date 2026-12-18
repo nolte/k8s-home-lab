@@ -1,0 +1,37 @@
+service:
+  main:
+    controller: main
+    ports:
+      http:
+        port: 80
+controllers:
+  main:
+    type: deployment
+    annotations:
+      reloader.stakater.com/auto: 'true'
+    containers:
+      main:
+        ports:
+          - containerPort: 80
+
+        env:
+          - name: TZ
+            value: Europe/Berlin
+          - name: GROCY_CURRENCY
+            value: EUR
+
+        # https://docs.linuxserver.io/images/docker-grocy/
+        image:
+          repository: ghcr.io/linuxserver/grocy
+          tag: latest
+          pullPolicy: Always
+persistence:
+  config:
+    enabled: true
+    type: persistentVolumeClaim
+    accessMode: ReadWriteOnce
+    size: 2Gi
+    advancedMounts:
+      main:         # the controller with the "main" identifier
+        main:
+          - path: /config

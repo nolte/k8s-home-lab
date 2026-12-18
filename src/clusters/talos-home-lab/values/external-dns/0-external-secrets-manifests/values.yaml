@@ -1,0 +1,8 @@
+# pihole provider: no PowerDNS credentials, so this source renders nothing.
+# patch-external-dns-no-pdns.yaml drops the application's default values
+# file (it defines the pdns-access ExternalSecret).
+secrets: {}
+secretstore:
+  create: false
+  serviceAccount:
+    create: false

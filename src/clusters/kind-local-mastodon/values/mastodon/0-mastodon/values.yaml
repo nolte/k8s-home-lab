@@ -1,0 +1,11 @@
+# No S3 in this cluster: media goes to the volumes that
+# mastodon-backing-patch.yaml adds.
+mastodon:
+  s3:
+    enabled: false
+  pvc:
+    enabled: true
+    assets:
+      existingClaim: mastodon-assets
+    system:
+      existingClaim: mastodon-system

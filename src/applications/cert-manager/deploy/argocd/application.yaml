@@ -22,24 +22,10 @@ spec:
       repoURL: https://github.com/nolte/helm-charts-repo.git
       targetRevision: main
     - helm:
-        parameters:
-          - name: installCRDs
-            value: 'true'
+        parameters: []
         releaseName: cert-manager
-        values: |
-          extraArgs:
-            # Needed for bug: https://github.com/cert-manager/cert-manager/issues/5515#issuecomment-1479054700
-            - --enable-certificate-owner-ref=true
-            - --dns01-recursive-nameservers-only
-            - --dns01-recursive-nameservers=8.8.8.8:53,1.1.1.1:53
-          ingressShim:
-            defaultIssuerName: selfsigned-cluster-issuer
-            defaultIssuerKind: ClusterIssuer
-            defaultIssuerGroup: cert-manager.io
-          prometheus:
-            enabled: true
-            servicemonitor:
-              enabled: true
+        valueFiles:
+          - $values/src/applications/cert-manager/deploy/values/cert-manager.yaml
       #path: src/applications/cert-manager/deploy/chart
       #repoURL: https://github.com/nolte/k8s-home-lab.git
       #targetRevision: master
@@ -47,3 +33,6 @@ spec:
       repoURL: 'https://charts.jetstack.io'
       # https://artifacthub.io/packages/helm/cert-manager/cert-manager
       targetRevision: v1.22.0
+    - repoURL: https://github.com/nolte/k8s-home-lab.git
+      targetRevision: master
+      ref: values

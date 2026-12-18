@@ -1,5 +1,0 @@
-- op: add
-  path: /spec/sources/0/helm/parameters/-
-  value:
-    name:  configurationWorkflows.post-install.source.revision
-    value: "master"

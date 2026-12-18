@@ -12,22 +12,9 @@ spec:
   sources:
   - helm:
       releaseName: projectcontour-mixin
-      parameters:
-        - name: httpProxy.create
-          value: "false"
-        - name: httpProxy.fqdn
-          value: esphome.smart-home.k8sservices.local
-      valuesObject:
-        httpProxy:
-          create: false
-          fqdn: argo.smart-home.k8sservices.local
-          tls:
-            secretName: cert-manager/wildcard-duckdns-org-tls
-          routes:
-          - enableWebsockets: true
-            services:
-            - name: esphome
-              port: 6052
+      parameters: []
+      valueFiles:
+      - $values/src/applications/esphome/deploy/values/projectcontour-mixin.yaml
     path: charts/stable/projectcontour-mixin/
     repoURL: https://github.com/nolte/helm-charts-repo.git
     targetRevision: main
@@ -36,94 +23,8 @@ spec:
     targetRevision: 5.4.0
     helm:
       releaseName: esphome
-      valuesObject:
-        controllers:
-          main:
-            type: deployment
-            annotations:
-              reloader.stakater.com/auto: "true"
-            initContainers:
-              gitinit:
-                securityContext:
-                  allowPrivilegeEscalation: false
-                  runAsUser: 0
-                env:
-                  - name: "GITSYNC_REF"
-                    value: "master"
-                  - name: "GITSYNC_REPO"
-                    value: "https://github.com/nolte/esphome-configs.git"
-                  - name: "GITSYNC_ROOT"
-                    value: "/config"
-                  - name: "GIT_SYNC_DEST"
-                    value: "repo"
-                  - name: "GITSYNC_ONE_TIME"
-                    value: "true"
-                image:
-                  repository: registry.k8s.io/git-sync/git-sync
-                  tag: "v4.8.1"
-                  pullPolicy: IfNotPresent
-
-            containers:
-              gitsync:
-                dependsOn: main
-
-                securityContext:
-                  allowPrivilegeEscalation: false
-                  runAsUser: 0
-
-                env:
-                  - name: "GITSYNC_REF"
-                    value: "master"
-                  - name: "GITSYNC_REPO"
-                    value: "https://github.com/nolte/esphome-configs.git"
-                  - name: "GITSYNC_ROOT"
-                    value: "/config"
-                  - name: "GIT_SYNC_DEST"
-                    value: "repo"
-                image:
-                  repository: registry.k8s.io/git-sync/git-sync
-                  tag: "v4.8.1"
-                  pullPolicy: IfNotPresent
-                # volumeMounts:
-                # - mountPath: /config
-                #   name: config
-              main:
-                env:
-                  - name: "TZ"
-                    value: "Europe/Berlin"
-                envFrom:
-                  - secretRef:
-                      name: esphome-config
-
-                # https://hub.docker.com/r/esphome/esphome/tags
-                image:
-                  repository: docker.io/esphome/esphome
-                  tag: 2026.12.1
-        service:
-          main:
-            controller: main
-            ports:
-              http:
-                port: 6052
-        defaultPodOptions:
-          hostNetwork: true
-          dnsConfig:
-            nameservers:
-              - 192.168.178.1
-        persistence:
-          config:
-            enabled: true
-            type: emptyDir
-            advancedMounts:
-              main: # the controller with the "main" identifier
-                main:
-                  - path: /config
-                    subPath: repo/src
-                gitinit:
-                  - path: /config
-                gitsync:
-                  - path: /config
-
+      valueFiles:
+      - $values/src/applications/esphome/deploy/values/esphome.yaml
   - helm:
       releaseName: argo-workflow-mixin
       parameters: []
@@ -150,3 +51,6 @@ spec:
     path: src/applications/esphome/workflows
     repoURL: https://github.com/nolte/k8s-home-lab.git
     targetRevision: master
+  - repoURL: https://github.com/nolte/k8s-home-lab.git
+    targetRevision: master
+    ref: values

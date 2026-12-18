@@ -9,38 +9,15 @@ spec:
     name: in-cluster
     namespace: argo-events
   project: default
-  source:
-    chart: argo-events
-    repoURL: https://argoproj.github.io/argo-helm
-    targetRevision: 2.4.30
-    helm:
-      releaseName: argo-events
-      parameters:
-        - name: singleNamespace
-          value: "false"
-        - name: additionalSaNamespaces.0
-          value: "argocd"
-      values: |-
-        additionalServiceAccountRules:
-        - apiGroups:
-            - ""
-          verbs:
-            - get
-            - list
-            - update
-            - watch
-          resources:
-            - configmaps
-        - apiGroups:
-            - argoproj.io
-          verbs:
-            - create
-            - delete
-            - deletecollection
-            - get
-            - list
-            - patch
-            - update
-            - watch
-          resources:
-            - applications
+  sources:
+    - chart: argo-events
+      repoURL: https://argoproj.github.io/argo-helm
+      targetRevision: 2.4.30
+      helm:
+        releaseName: argo-events
+        parameters: []
+        valueFiles:
+          - $values/src/applications/argo-events/deploy/values/argo-events.yaml
+    - repoURL: https://github.com/nolte/k8s-home-lab.git
+      targetRevision: master
+      ref: values

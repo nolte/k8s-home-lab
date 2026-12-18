@@ -26,9 +26,9 @@ patches:
       name: cloudnative-pg
       version: v1alpha1
 
-  - path: ./coder-patch.yaml
+  - path: ./patch-cluster-values-1.yaml
     target:
       group: argoproj.io
       kind: Application
-      name: coder
+      name: (coder)
       version: v1alpha1

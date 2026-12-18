@@ -1,0 +1,19 @@
+controllers:
+  main:
+    containers:
+      main:
+        resources:
+          limits:
+            memory: 1Gi
+          requests:
+            cpu: 100m
+            memory: 256Mi
+  snapcast:
+    containers:
+      main:
+        resources:
+          limits:
+            memory: 256Mi
+          requests:
+            cpu: 25m
+            memory: 64Mi

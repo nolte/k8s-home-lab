@@ -1,0 +1,3 @@
+httpProxy:
+  create: true
+  fqdn: vault.dev44-just-homestyle.duckdns.org

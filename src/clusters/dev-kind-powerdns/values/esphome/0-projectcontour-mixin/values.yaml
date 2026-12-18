@@ -1,0 +1,3 @@
+httpProxy:
+  create: true
+  fqdn: esphome.dev44-just-homestyle.duckdns.org

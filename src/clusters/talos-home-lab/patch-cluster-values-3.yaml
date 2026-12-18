@@ -1,0 +1,9 @@
+# Appends this cluster's Helm values for sources[3] of an Application:
+# src/clusters/talos-home-lab/values/<app name>/3-<release>/*.yaml, loaded in
+# lexical order after the application's own values files.
+- op: add
+  path: /spec/sources/3/helm/valueFiles/-
+  value: $values/src/clusters/talos-home-lab/values/$ARGOCD_APP_NAME/3-*/*.yaml
+- op: add
+  path: /spec/sources/3/helm/ignoreMissingValueFiles
+  value: true

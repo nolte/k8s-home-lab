@@ -1,0 +1,7 @@
+# Drop $values/src/applications/external-dns/deploy/values/external-secrets-manifests.yaml:
+# a values file can not remove its pdns-access map entry.
+- op: test
+  path: /spec/sources/0/helm/valueFiles/0
+  value: $values/src/applications/external-dns/deploy/values/external-secrets-manifests.yaml
+- op: remove
+  path: /spec/sources/0/helm/valueFiles/0

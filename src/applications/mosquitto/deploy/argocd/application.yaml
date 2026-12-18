@@ -16,45 +16,8 @@ spec:
     helm:
       releaseName: mosquitto
       parameters: []
-      values: |
-        controllers:
-            main:
-              containers:
-                main:
-                  image:
-                    repository: eclipse-mosquitto
-                    tag: 2.0.23
-        service:
-          main:
-            controller: main
-            annotations:
-              metallb.universe.tf/address-pool: production-public-ips
-            ports:
-              http:
-                port: 1883
-                protocol: TCP
-        configMaps:
-          config:
-            enabled: true
-            data:
-              mosquitto.conf: |
-                allow_anonymous true
-                listener 1883
-                persistence true
-                persistence_location /mosquitto/data
-                autosave_interval 1800
-
-        persistence:
-          data:
-            enabled: true
-            globalMounts:
-              - path: /mosquitto/data
-                readOnly: false
-            type: emptyDir
-          configinc:
-            enabled: true
-            globalMounts:
-              - path: /mosquitto/config
-                readOnly: false
-            type: configMap
-            name: mosquitto-config
+      valueFiles:
+      - $values/src/applications/mosquitto/deploy/values/mosquitto.yaml
+  - repoURL: https://github.com/nolte/k8s-home-lab.git
+    targetRevision: master
+    ref: values

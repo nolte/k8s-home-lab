@@ -28,65 +28,16 @@ spec:
       helm:
         releaseName: coder
 
-        valuesObject:
-          coder:
-            env:
-              # CNPG generates `coder-postgresql-app`; its `uri` key holds
-              # the complete connection URL.
-              - name: CODER_PG_CONNECTION_URL
-                valueFrom:
-                  secretKeyRef:
-                    name: coder-postgresql-app
-                    key: uri
-
-              - name: CODER_TELEMETRY_ENABLE
-                value: "false"
-
-            # Workspaces push with a personal access token (`gh auth
-            # login`). Coder's built-in GitHub app only gets read access and
-            # its token would answer git's prompt with a 403 on push.
-            # Set as flag: Coder reads every CODER_EXTERNAL_AUTH_* variable
-            # as a numbered provider and fails to start on the env variant.
-            commandArgs:
-              - server
-              - --external-auth-github-default-provider-enable=false
-
-            # CODER_ACCESS_URL is left unset: the chart then uses
-            # http://coder.coder.svc.cluster.local, which the workspace
-            # agents reach from inside the cluster.
-
-            service:
-              type: ClusterIP
-
-            ingress:
-              enable: false
-
-            # Workspaces run in coder-workspaces (portfolio template) and
-            # coder-admin (cluster-admin template); the chart creates the
-            # Role and RoleBinding the Coder service account needs there.
-            serviceAccount:
-              workspaceNamespaces:
-                - name: coder-workspaces
-                - name: coder-admin
-
-            resources:
-              requests:
-                cpu: 250m
-                memory: 512Mi
-
-              limits:
-                cpu: "2"
-                memory: 2Gi
-
-    # ================================================================
-    # 3. Workspace namespaces and the workspace service account
-    # ================================================================
-
+        valueFiles:
+          - $values/src/applications/coder/deploy/values/coder.yaml
     - path: src/applications/coder/deploy/kustomize/workspaces
       repoURL: https://github.com/nolte/k8s-home-lab.git
       targetRevision: master
 
   # Coder restarts until the database accepts connections.
+    - repoURL: https://github.com/nolte/k8s-home-lab.git
+      targetRevision: master
+      ref: values
   syncPolicy:
     automated:
       prune: true

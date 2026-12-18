@@ -16,3 +16,7 @@ spec:
     targetRevision: master
     helm:
       parameters: []
+      valueFiles: []
+  - repoURL: https://github.com/nolte/k8s-home-lab.git
+    targetRevision: master
+    ref: values
