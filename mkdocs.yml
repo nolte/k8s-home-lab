@@ -1,6 +1,8 @@
 site_name: K8S HomeLab
+site_url: https://nolte.github.io/k8s-home-lab/
 theme:
   name: 'material'
+  language: en
   features:
     - content.code.copy
     - navigation.indexes
@@ -10,8 +12,36 @@ theme:
 repo_name: 'nolte/k8s-home-lab'
 repo_url: 'https://github.com/nolte/k8s-home-lab'
 docs_dir: docs/
+# Header language switcher: `en` builds to the site root, `de` under `/de/`.
+extra:
+  alternate:
+    - name: English
+      link: /k8s-home-lab/
+      lang: en
+    - name: Deutsch
+      link: /k8s-home-lab/de/
+      lang: de
+
 plugins:
+  - search
   - include-markdown
+  - i18n:
+      docs_structure: folder
+      languages:
+        - locale: en
+          default: true
+          name: English
+          build: true
+        - locale: de
+          name: Deutsch
+          build: true
+          nav_translations:
+            Architecture: Architektur
+            Application deployment: Anwendungs-Deployment
+            Virtualization: Virtualisierung
+            Clusters: Cluster
+            Service sets: Service-Sets
+            Services: Dienste
 
 markdown_extensions:
   - attr_list

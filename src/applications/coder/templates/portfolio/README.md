@@ -7,6 +7,7 @@ tags: [kubernetes, portfolio, devcontainer]
 
 # nolte portfolio workspace
 
+<!--summary-start-->
 One workspace per portfolio repository or project group. The workspace clones
 `github.com/nolte/<repo>` into `/workspaces/<repo>` and starts on the prebuilt
 image from [nolte/vscode-devcontainers](https://github.com/nolte/vscode-devcontainers)
@@ -16,6 +17,7 @@ that matches the repository's tooling:
 |----------|---------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------|
 | `devops` | gh, kubectl, helm, kustomize, kubectx, argocd, terraform, tflint, vault, jq, yq, ansible, pre-commit, Task, Vale, Node.js, Claude Code | k8s-home-lab, helm-charts-repo, terraform-github-bootstrap, ansible-reachy-mini-bootstrap, vscode-devcontainers                |
 | `python` | Python 3.14, gh, pre-commit, tox, Task, Vale, Node.js, Claude Code | blog, cookiecutter-gh-project, gh-plumbing, taskfiles, vale-style, workstation |
+<!--summary-end-->
 
 The *Image* parameter overrides the choice. Add a repository to `local.repos`
 in [`main.tf`](main.tf). A repository that belongs to a project group is offered only as

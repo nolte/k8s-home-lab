@@ -7,7 +7,7 @@ screenplay workflow, no ingress controller. The dashboard is exposed on
 `/etc/hosts`).
 
 ```sh
-task platform:recreate-coder
+task coder:recreate
 ```
 
 Setup steps and access to the dashboard:

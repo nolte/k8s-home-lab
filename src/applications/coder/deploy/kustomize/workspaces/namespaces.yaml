@@ -11,3 +11,11 @@ apiVersion: v1
 kind: Namespace
 metadata:
   name: coder-dev
+---
+# Pods of the cluster-admin template; see specs/cluster-admin-workspace.md.
+# Any pod here may use the cluster-admin service account, so nothing else
+# runs in this namespace.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: coder-admin

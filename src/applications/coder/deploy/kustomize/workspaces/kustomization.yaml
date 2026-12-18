@@ -5,3 +5,4 @@ kind: Kustomization
 resources:
   - namespaces.yaml
   - workspace-rbac.yaml
+  - admin-rbac.yaml

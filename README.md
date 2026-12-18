@@ -14,7 +14,7 @@ The basics of the deployment process are [ArgoCD](https://argo-cd.readthedocs.io
 
 ## Service Sets
 
-K8S clusters will be configured for different use cases such as [SmartHome](./docs/service-sets/smart-home.md), [DevOps services](./docs/service-sets/devops.md) or private storage.
+K8S clusters will be configured for different use cases such as [SmartHome](./docs/en/service-sets/smart-home.md), [DevOps services](./docs/en/service-sets/devops.md) or private storage.
 
 ### Developer Cluster
 

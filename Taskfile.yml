@@ -10,14 +10,14 @@ vars:
 includes:
   pre-commit: "{{.TASK_COLLECTION_BASE}}/taskfile-include-pre-commit.yaml"
   mkdocs: "{{.TASK_COLLECTION_BASE}}/taskfile-include-mkdocs.yaml"
-  ai:
-    taskfile: .taskfiles/ai.yml
   platform:
     taskfile: .taskfiles/platform.yml
     vars:
       TASK_COLLECTION_BASE: "https://raw.githubusercontent.com/nolte/taskfiles/refs/heads/develop/src"
 
   argocd: .taskfiles/argocd.yml
+  coder: src/applications/coder/Taskfile.yml
+  mastodon: src/applications/mastodon/Taskfile.yml
   # serviceset: .taskfiles/Taskfile_servicesets.yml
 
 tasks:
