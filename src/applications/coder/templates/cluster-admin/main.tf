@@ -28,7 +28,12 @@ locals {
   workspace = "/workspaces"
   # Tool state and caches, as in the portfolio template.
   state = "/persist"
-  repo  = "k8s-home-lab"
+  # Repositories (github.com/nolte/<name>) cloned side by side into
+  # /workspaces, which code-server and Claude Code open as one folder.
+  repos = [
+    "k8s-home-lab",
+    "helm-charts-repo",
+  ]
 
   image = "ghcr.io/nolte/vscode-devcontainers/devops:latest"
 
@@ -111,7 +116,7 @@ data "coder_workspace_owner" "me" {}
 resource "coder_agent" "main" {
   os   = "linux"
   arch = "amd64"
-  dir  = "${local.workspace}/${local.repo}"
+  dir  = local.workspace
 
   # Steps that may fail (network, upstream changes) only warn: a shell with
   # the image defaults is better than no workspace.
@@ -251,11 +256,11 @@ resource "coder_agent" "main" {
 }
 
 module "git-clone" {
-  count    = data.coder_workspace.me.start_count
+  for_each = data.coder_workspace.me.start_count == 1 ? toset(local.repos) : toset([])
   source   = "registry.coder.com/coder/git-clone/coder"
   version  = "2.0.6"
   agent_id = coder_agent.main.id
-  url      = "https://github.com/nolte/${local.repo}.git"
+  url      = "https://github.com/nolte/${each.key}.git"
   base_dir = local.workspace
 }
 
@@ -275,7 +280,7 @@ module "code-server" {
   source         = "registry.coder.com/coder/code-server/coder"
   version        = "1.6.0"
   agent_id       = coder_agent.main.id
-  folder         = "${local.workspace}/${local.repo}"
+  folder         = local.workspace
   install_prefix = "${local.state}/code-server"
   use_cached     = true
   order          = 1
@@ -301,7 +306,7 @@ module "claude-code" {
   mcp                     = ""
   model                   = ""
   pre_install_script      = null
-  workdir                 = "${local.workspace}/${local.repo}"
+  workdir                 = local.workspace
 
   post_install_script = <<-EOT
     #!/bin/bash

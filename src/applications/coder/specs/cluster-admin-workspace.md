@@ -12,8 +12,8 @@ This template covers a different situation: the operator is away from their
 own machine (borrowed laptop, tablet, a colleague's PC) and wants to check or
 fix something in the cluster. They open Coder in a browser and expect the
 environment they know from their workstation: the same tools, aliases, shell
-history, Claude Code with the portfolio plugins, and a checkout of
-`k8s-home-lab`.
+history, Claude Code with the portfolio plugins, and checkouts of
+`k8s-home-lab` and `helm-charts-repo`.
 
 Two properties set it apart from `portfolio`:
 
@@ -93,7 +93,7 @@ MUST / SHOULD / MAY as in RFC 2119.
 | E2 | MUST provide `kubectl`, `helm`, `kustomize`, `kubectx`/`kubens`, `argocd`, `k9s`, `stern`, `jq`, `yq`, `vault`, `gh`, `chezmoi`, Task and Claude Code. Missing tools (`k9s`, `stern`, probably `chezmoi`) SHOULD be added to the `devops` image, not installed at workspace start. |
 | E3 | `~/.kube/config` MUST be generated at start with one context `in-cluster` pointing to the API server through the pod's token file (as in `portfolio`), default namespace `argocd`. |
 | E4 | `argocd` MUST work without a separate Argo CD login, using core mode (`argocd --core`, through the kubeconfig). In read-only mode this may depend on reading secrets in `argocd` (Q8). |
-| E5 | `github.com/nolte/k8s-home-lab` MUST be cloned into `/workspaces/k8s-home-lab`, which is the IDE's folder. |
+| E5 | `github.com/nolte/k8s-home-lab` and `github.com/nolte/helm-charts-repo` MUST be cloned side by side into `/workspaces/<name>`; `/workspaces` is the IDE's folder. |
 | E6 | Personal settings MUST come from the chezmoi repository [nolte/workstation](https://github.com/nolte/workstation) (source in `chezmoi_config`, set by `.chezmoiroot`), applied on every start, see 6.5. |
 | E7 | Shell history, Claude Code config (`CLAUDE_CONFIG_DIR`), `gh` login, asdf and IDE server MUST persist on a state volume, as in `portfolio`. |
 | E8 | Claude Code MUST be installed with the portfolio plugins. Its permission settings SHOULD require confirmation for mutating `kubectl`, `helm` and `argocd` commands even in admin mode. |
@@ -199,7 +199,7 @@ kubeconfig. Differences:
 | Service account | `workspace` | `cluster-reader` or `cluster-admin` (parameter `access`) |
 | Parameters | project, image, CPU, memory, disk | `access` only |
 | Image | `devops` or `python` | `devops` |
-| Repository | chosen | `k8s-home-lab` |
+| Repository | chosen | `k8s-home-lab`, `helm-charts-repo` |
 | Browser IDE | – | `code-server` module |
 | kubeconfig namespace | `coder-dev` | `argocd` |
 | Autostop | template default | 1 h, activity bump |
@@ -283,7 +283,8 @@ ever holds one token.
    service account (`kubectl auth whoami`).
 4. `argocd --core app list` works without login in admin mode (Q8).
 5. A workspace opened in a fresh browser profile without Coder CLI reaches a
-   terminal and code-server with `k8s-home-lab` open.
+   terminal and code-server with `/workspaces` (`k8s-home-lab`,
+   `helm-charts-repo`) open.
 6. After start, the files managed by chezmoi are in `$HOME`
    (`chezmoi status --exclude=scripts,externals` reports only
    `.tool-versions`, which keeps the image's versions),

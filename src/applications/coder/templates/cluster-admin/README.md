@@ -10,7 +10,8 @@ tags: [kubernetes, admin]
 <!--summary-start-->
 Looks after the cluster Coder runs in, from any browser: code-server and the
 web terminal, nothing to install on the device. The workspace clones
-`nolte/k8s-home-lab` into `/workspaces/k8s-home-lab`.
+`nolte/k8s-home-lab` and `nolte/helm-charts-repo` side by side into
+`/workspaces`.
 <!--summary-end-->
 
 Requirements and design:
@@ -46,7 +47,8 @@ otherwise. In read-only mode use `kubectl get applications -n argocd`.
 ## Environment
 
 <!--environment-start-->
-- `devops` image, `k8s-home-lab` cloned into `/workspaces/k8s-home-lab`.
+- `devops` image, `k8s-home-lab` and `helm-charts-repo` cloned into
+  `/workspaces/<name>` (`local.repos`); code-server opens `/workspaces`.
 - `k9s` and `stern` are installed with asdf onto the state volume on the
   first start, until the image ships them (`local.extra_tools`).
 - Dotfiles from the chezmoi repository nolte/workstation, applied on every
