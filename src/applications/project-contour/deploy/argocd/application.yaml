@@ -12,11 +12,17 @@ spec:
       releaseName: contour
       parameters: []
       valuesObject:
+        # Default fits kind: Envoy binds hostPort 80/443 on the node, which
+        # hack/kind.yaml maps to the host. Clusters with a load-balancer
+        # implementation (talos-home-lab: MetalLB) override this.
         envoy:
+          useHostPort:
+            http: true
+            https: true
           service:
-            type: LoadBalancer
-            annotations:
-              metallb.universe.tf/address-pool: production-public-ips
+            type: ClusterIP
+            # only valid for NodePort/LoadBalancer; empty omits the field
+            externalTrafficPolicy: ""
 
         #contour:
         #  extraArgs:
