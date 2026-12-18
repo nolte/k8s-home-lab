@@ -17,14 +17,6 @@ spec:
       releaseName: languagetool
       parameters: []
       valuesObject:
-        configMaps:
-          config:
-            enabled: true
-            data:
-              spelling.txt: |
-                ArgoCD
-                Ansible
-
         controllers:
           main:
             # strategy: Recreate
@@ -60,6 +52,9 @@ spec:
               annotations:
                 reloader.stakater.com/match: "true"
               data:
+                spelling.txt: |
+                  ArgoCD
+                  Ansible
                 # original from https://github.com/meyayl/docker-languagetool/blob/main/entrypoint.sh
                 ngramsget.sh: |
                   #!/bin/bash
