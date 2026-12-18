@@ -7,27 +7,18 @@ spec:
     name: in-cluster
     namespace: projectcontour
   project: default
-  source:
-    helm:
-      releaseName: contour
-      parameters: []
-      valuesObject:
-        # Default fits kind: Envoy binds hostPort 80/443 on the node, which
-        # hack/kind.yaml maps to the host. Clusters with a load-balancer
-        # implementation (talos-home-lab: MetalLB) override this.
-        envoy:
-          useHostPort:
-            http: true
-            https: true
-          service:
-            type: ClusterIP
-            # only valid for NodePort/LoadBalancer; empty omits the field
-            externalTrafficPolicy: ""
-
-        #contour:
-        #  extraArgs:
-        #    - --ingress-status-address=192.168.178.105
-        #  manageCRDs: true
-    repoURL: https://projectcontour.github.io/helm-charts
-    targetRevision: 0.9.0
-    chart: contour
+  sources:
+    - repoURL: https://projectcontour.github.io/helm-charts
+      chart: contour
+      targetRevision: 0.9.0
+      helm:
+        releaseName: contour
+        # Defaults live in a values file, not in valuesObject: valuesObject
+        # outranks valueFiles, so the cluster values files appended by
+        # src/clusters/<cluster>/patch-cluster-values.yaml could not
+        # override it.
+        valueFiles:
+          - $values/src/applications/project-contour/deploy/values/values.yaml
+    - repoURL: https://github.com/nolte/k8s-home-lab.git
+      targetRevision: master
+      ref: values

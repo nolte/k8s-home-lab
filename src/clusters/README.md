@@ -23,6 +23,9 @@ The **Scope**, from this Overlay Layer are Configure Ingress, Service Auth (oidc
 | | | └─📝 seed.yaml        # (optional) ArgoCD Application for automatic Deployments
 | | ├─🎁 patch-XXX.yaml     # (optional) kustomize patch for specific settings
 | | ├─🎁 patch-YYY.yaml     # (optional) more patch
+| | ├─🎁 patch-cluster-values.yaml # (optional) appends values/<app>/*.yaml to an Application
+| | ├─📁 values             # (optional) cluster specific Helm values
+| | | └─📁 <app name>       # one folder per Application, files load in lexical order
 | | ├─📦 kustomization.yaml # Seed Job Config with all Deployments from the Cluster
 | | └─📝 README.md          # Cluster Description  
 | └─📁 cluster ...          # ArgoCD manifests, required

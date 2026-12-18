@@ -276,15 +276,8 @@ patches:
       kind: Application
       name: external-dns
       version: v1alpha1
-  - patch: |-
-      - op: replace
-        path: /spec/source/helm/parameters
-        value: []
-      - op: add
-        path: /spec/source/helm/parameters/-
-        value:
-          name:  contour.extraArgs[0]
-          value: "--ingress-status-address=172.18.0.2"
+  # Helm values from values/<app>/*.yaml; apps migrate one by one.
+  - path: ./patch-cluster-values.yaml
     target:
       group: argoproj.io
       kind: Application

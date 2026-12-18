@@ -308,37 +308,8 @@ patches:
       name: metallb
       version: v1alpha1
 
-  # Project Contour - Envoy + Contour
-  - patch: |-
-      - op: replace
-        path: /spec/source/helm/valuesObject/envoy/useHostPort
-        value:
-          http: false
-          https: false
-      - op: replace
-        path: /spec/source/helm/valuesObject/envoy/service
-        value:
-          type: LoadBalancer
-          externalTrafficPolicy: Local
-          annotations:
-            metallb.universe.tf/address-pool: production-public-ips
-      - op: add
-        path: /spec/source/helm/valuesObject/envoy/resources
-        value:
-          limits:
-            memory: "512Mi"
-          requests:
-            cpu: "100m"
-            memory: "128Mi"
-      - op: add
-        path: /spec/source/helm/valuesObject/contour
-        value:
-          resources:
-            limits:
-              memory: "256Mi"
-            requests:
-              cpu: "25m"
-              memory: "64Mi"
+  # Helm values from values/<app>/*.yaml; apps migrate one by one.
+  - path: ./patch-cluster-values.yaml
     target:
       group: argoproj.io
       kind: Application

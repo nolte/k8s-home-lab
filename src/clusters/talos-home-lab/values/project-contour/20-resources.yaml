@@ -1,0 +1,14 @@
+envoy:
+  resources:
+    limits:
+      memory: "512Mi"
+    requests:
+      cpu: "100m"
+      memory: "128Mi"
+contour:
+  resources:
+    limits:
+      memory: "256Mi"
+    requests:
+      cpu: "25m"
+      memory: "64Mi"
