@@ -10,7 +10,7 @@ spec:
   sources:
     - chart: zigbee2mqtt
       # https://github.com/truecharts/charts/blob/master/charts/stable/zigbee2mqtt/values.yaml
-      repoURL: oci://oci.trueforge.org/truecharts/zigbee2mqtt
+      repoURL: oci.trueforge.org/truecharts
       targetRevision: 15.16.1
       helm:
         releaseName: zigbee2mqtt
