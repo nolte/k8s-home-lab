@@ -1,5 +1,5 @@
 # Contour
 
-[Contour](https://projectcontour.io/)
-[bitnami.com](https://bitnami.com/stack/contour/helm)
-[Helm](https://github.com/bitnami/charts/tree/master/bitnami/contour)
+[Contour](https://projectcontour.io/) ingress controller with Envoy.
+
+**Chart:** [contour/contour](https://artifacthub.io/packages/helm/contour/contour), repository `https://projectcontour.github.io/helm-charts` ([source](https://github.com/projectcontour/helm-charts))
