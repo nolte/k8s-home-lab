@@ -5,9 +5,9 @@
 
 inputs = {
   # renovate: datasource=terraform-provider depName=keycloak/keycloak
-  keycloak = "4.5.0"
+  keycloak = "5.11.0"
   # renovate: datasource=terraform-provider depName=aminueza/minio
-  minio = "2.0.1"
+  minio = "3.48.2"
   # renovate: datasource=terraform-provider depName=bpg/proxmox
-  proxmox = "0.68.0"
+  proxmox = "0.126.0"
 }
