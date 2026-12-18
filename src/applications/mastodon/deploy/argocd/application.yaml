@@ -13,7 +13,7 @@ spec:
   sources:
     - repoURL: https://mastodon.github.io/helm-charts/
       chart: mastodon
-      targetRevision: 2.0.1
+      targetRevision: 2.0.3
 
       helm:
         releaseName: mastodon

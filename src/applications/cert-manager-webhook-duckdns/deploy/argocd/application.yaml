@@ -33,7 +33,7 @@ spec:
 
     - chart: external-secrets-manifests
       repoURL: https://nolte.github.io/helm-charts-repo/
-      targetRevision: 1.1.0
+      targetRevision: 2.0.0
       helm:
         releaseName: external-secrets-manifests
         values: |

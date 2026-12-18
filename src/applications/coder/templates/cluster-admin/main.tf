@@ -311,7 +311,7 @@ variable "claude_code_oauth_token" {
 module "claude-code" {
   count                   = data.coder_workspace.me.start_count
   source                  = "registry.coder.com/coder/claude-code/coder"
-  version                 = "5.2.0"
+  version                 = "5.5.3"
   agent_id                = coder_agent.main.id
   anthropic_api_key       = ""
   claude_code_oauth_token = var.claude_code_oauth_token

@@ -49,7 +49,7 @@ spec:
         envFrom:
           - configMapRef:
               name: tf-static-endpoints
-        image: alpine/terragrunt:1.2.3
+        image: alpine/terragrunt:1.17.1
         source: |
           #!/usr/bin/env bash
           set -o errexit
