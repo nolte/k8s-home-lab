@@ -21,5 +21,16 @@
       ],
       datasourceTemplate: 'docker',
     },
+    {
+      customType: 'regex',
+      description: 'Digest-pinned images in Coder templates',
+      managerFilePatterns: [
+        '/src/applications/coder/templates/.*/main\\.tf/',
+      ],
+      matchStrings: [
+        'image\\s*=\\s*"(?<depName>[^:"@]+):(?<currentValue>[^@"]+)@(?<currentDigest>sha256:[a-f0-9]+)"',
+      ],
+      datasourceTemplate: 'docker',
+    },
   ],
 }

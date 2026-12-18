@@ -47,7 +47,8 @@ otherwise. In read-only mode use `kubectl get applications -n argocd`.
 ## Environment
 
 <!--environment-start-->
-- `devops` image, `k8s-home-lab` and `helm-charts-repo` cloned into
+- `devops` image, pinned by digest (`local.image`, updated by Renovate),
+  `k8s-home-lab` and `helm-charts-repo` cloned into
   `/workspaces/<name>` (`local.repos`); code-server opens `/workspaces`.
 - `k9s` and `stern` are installed with asdf onto the state volume on the
   first start, until the image ships them (`local.extra_tools`).
@@ -56,8 +57,13 @@ otherwise. In read-only mode use `kubectl get applications -n argocd`.
   `~/taskfile.yaml`, `~/.claude.json`). The image's `~/.tool-versions` wins over
   the workstation's, so the image's tool versions keep working. A failing
   chezmoi run only prints a warning.
-- Claude Code with the portfolio plugins; it asks before every command that
-  changes the cluster (`local.claude_ask`), in both modes.
+- Claude Code with the portfolio plugins; it asks before commands that
+  change the cluster (`local.claude_ask`, including `argocd --core ...`), in
+  both modes. The rules match command prefixes only, so `kubectl -n x delete`
+  or raw API calls are not caught: a convenience gate, not a security
+  boundary. The boundary is the read-only default.
+- The agent token is passed from a Secret (`coder-<id>-agent-token`), so
+  `cluster-reader` cannot read it from the Deployment spec.
 - State volume `/persist` as in the `portfolio` template, plus
   `/persist/code-server` and `/persist/chezmoi`.
 <!--environment-end-->

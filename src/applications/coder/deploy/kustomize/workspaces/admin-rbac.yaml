@@ -120,3 +120,32 @@ metadata:
 value: 1000000
 globalDefault: false
 description: Coder cluster-admin workspaces
+---
+# The cluster-admin template keeps the agent token in a Secret, so the token
+# is not readable for cluster-reader (view) through the Deployment spec. The
+# chart's workspace Role covers only pods, PVCs and deployments. This grants
+# no new power: the Coder service account can already run pods with the
+# cluster-admin service account in this namespace.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: coder-workspace-secrets
+  namespace: coder-admin
+rules:
+  - apiGroups: [""]
+    resources: ["secrets"]
+    verbs: ["create", "get", "update", "patch", "delete"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: coder-workspace-secrets
+  namespace: coder-admin
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: coder-workspace-secrets
+subjects:
+  - kind: ServiceAccount
+    name: coder
+    namespace: coder
