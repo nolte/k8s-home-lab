@@ -25,6 +25,9 @@ remote_state {
     skip_region_validation = true
     skip_requesting_account_id = true
     use_path_style = true
+    # Native S3 state locking (<key>.tflock), needs Terraform >= 1.10.
+    # Prevents parallel hook, cron and manual runs from corrupting the state.
+    use_lockfile = true
 
     # encrypt        = true
   }

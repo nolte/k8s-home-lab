@@ -58,6 +58,10 @@ workflow:
     post-sync:
       type: terragrunt
       workflow: true
+      # Periodic reconcile: applies config changes from git and reverts drift.
+      schedules:
+        - "7 * * * *"
+      timezone: Europe/Berlin
       script:
         image: alpine/terragrunt:latest
       terraform:
