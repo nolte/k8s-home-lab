@@ -8,7 +8,7 @@ Container Registry by [Harbor](https://github.com/goharbor).
 **Deployment:** Helm, [goharbor/harbor-helm](https://github.com/goharbor/harbor-helm)  
 **Configuration:** `./src/applications/harbor/configuration/baseline`  
 **Terraform Provider:** [goharbor/harbor](https://registry.terraform.io/providers/goharbor/harbor/latest)  
-**Web**:  [goharbor.io](https://goharbor.io/)
+**Web:**  [goharbor.io](https://goharbor.io/)
 <!--header-end-->
 
 

@@ -1,11 +1,14 @@
 # Ollama
 
+<!--description-start-->
 Local LLM inference server using [Ollama](https://ollama.ai/).
+<!--description-end-->
 
-## Helm Chart
-
-- **Chart:** [otwld/ollama-helm](https://github.com/otwld/ollama-helm)
-- **Repository:** `https://otwld.github.io/ollama-helm/`
+<!--header-start-->
+**Namespace:** `ollama`  
+**Deployment:** Helm, [otwld/ollama](https://github.com/otwld/ollama-helm)  
+**Web:** [ollama.com](https://ollama.com/)  
+<!--header-end-->
 
 ## Configuration
 

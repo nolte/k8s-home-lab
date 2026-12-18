@@ -6,7 +6,7 @@ Local Hosted Music Server, with multiroom audio support implemented with SnapCas
 
 <!--header-start-->
 **Deployment:** Helm, [bjw-s-labs.github.io/helm-charts](https://bjw-s-labs.github.io/helm-charts/docs/)  
-**Web**: [music-assistant](https://www.music-assistant.io/installation/)  
+**Web:** [music-assistant](https://www.music-assistant.io/installation/)  
 <!--header-end-->
 
 

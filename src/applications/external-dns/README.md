@@ -7,7 +7,7 @@
 <!-- vale off -->
 <!--header-start-->
 **Deployment:** [bitnami/external-dns]https://artifacthub.io/packages/helm/bitnami/external-dns)
-**Web**: [kubernetes-sigs/external-dns](https://github.com/kubernetes-sigs/external-dns/)  
+**Web:** [kubernetes-sigs/external-dns](https://github.com/kubernetes-sigs/external-dns/)  
 <!--header-end-->
 <!-- vale on -->
 

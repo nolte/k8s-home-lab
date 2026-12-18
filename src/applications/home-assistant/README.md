@@ -6,7 +6,7 @@ Used as basement for a cloudless Smart Home Eco system.
 
 <!--header-start-->
 **Deployment:** [ghcr.io/home-assistant/home-assistant](https://github.com/home-assistant/core/pkgs/container/home-assistant) *wrapper from the [bjw-s/helm-charts](https://github.com/bjw-s/helm-charts/tree/main/charts/library/common) common chart*  
-**Web**: [home-assistant.io](https://www.home-assistant.io/)  
+**Web:** [home-assistant.io](https://www.home-assistant.io/)  
 <!--header-end-->
 
 <!--description-voice-assistant-start-->

@@ -1,35 +1,11 @@
-# InfluxDB (Zigbee Gateway)
-
-
+# Strimzi Kafka Operator
 
 <!--description-start-->
-
+Operator that runs Apache Kafka clusters on Kubernetes.
 <!--description-end-->
 
-
 <!--header-start-->
-**Namespace:** `influxdb`  
-**Deployment:** [influxdata/influxdb2](https://github.com/influxdata/helm-charts/tree/master/charts/influxdb2)  
-**Web:** [influxdb](https://github.com/influxdata/influxdb)
+**Namespace:** `operators`  
+**Deployment:** Helm, [strimzi/strimzi-kafka-operator](https://github.com/strimzi/strimzi-kafka-operator/tree/main/helm-charts/helm3/strimzi-kafka-operator)  
+**Web:** [strimzi.io](https://strimzi.io/)  
 <!--header-end-->
-
-## User Access
-
-```sh
-kubectl -n influxdb get secrets influxdb2-auth -ojson | jq '.data."admin-password"' -r | base64 -d
-```
-
-
-```sh
-export INFLUXDB_USERNAME=admin
-export INFLUXDB_PASSWORD=$(kubectl -n influxdb get secrets influxdb2-auth -ojson | jq '.data."admin-password"' -r | base64 -d)
-```
-
-## Useful Commands
-
-**Port Forward**
-<!--port-forward-start-->
-```sh
-kubectl -n influxdb port-forward svc/influxdb2 8086:80
-```
-<!--port-forward-end-->

@@ -1,5 +1,15 @@
 # Kamerplanter
 
+<!--description-start-->
+Plant care and grow planning application.
+<!--description-end-->
+
+<!--header-start-->
+**Namespace:** `kamerplanter`  
+**Deployment:** Helm, OCI chart `oci://ghcr.io/nolte/charts/kamerplanter`  
+**Web:** [nolte/kamerplanter](https://github.com/nolte/kamerplanter)  
+<!--header-end-->
+
 ```
 FERNET_KEY
 ERASURE_TOMBSTONE_SALT

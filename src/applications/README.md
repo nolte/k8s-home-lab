@@ -31,7 +31,7 @@ All applications follow one reusable folder layout, so different kinds of servic
 │ └─📝 Dockerfile               #
 ├─📁 scripts                    # (optional) Helper scripts
 ├─📝 Taskfile.yml               # (optional) Application-specific tasks, included as `<application>:`
-└─📝 README.md                  # (optional) Application-specific documentation
+└─📝 README.md                  # Application-specific documentation (required, see below)
 ```
 
 | **Folder**                | **Description**                                                                                                                                                                                            |
@@ -49,3 +49,25 @@ All applications follow one reusable folder layout, so different kinds of servic
 | `Taskfile.yml`            | [Task](https://taskfile.dev/) targets for this application (e.g. a dedicated kind cluster, template uploads), included in the root `Taskfile.yml` under the application name.                       |
 | `README.md`               | The application-specific documentation.                                                                                                                                                                    |
 <!--structure-end-->
+
+## README Structure
+
+<!--readme-structure-start-->
+Every application has a `README.md` that starts with the same minimal block. The documentation under `docs/` includes the `description` and `header` parts via `include-markdown`, so keep the markers.
+
+```markdown
+# <Application Name>
+
+<!--description-start-->
+One or two sentences on what the application is and why it runs in the homelab.
+<!--description-end-->
+
+<!--header-start-->
+**Namespace:** `<namespace>`  
+**Deployment:** <how it is deployed: Helm chart, Kustomize, image>  
+**Web:** [<upstream project>](<url>)  
+<!--header-end-->
+```
+
+`**Namespace:**` is optional; further header lines (e.g. `**Terraform Provider:**`) and sections such as access, secrets or useful commands follow after the block.
+<!--readme-structure-end-->

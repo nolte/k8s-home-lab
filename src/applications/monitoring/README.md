@@ -1,6 +1,14 @@
-# kube Prometheus Stack (Monitoring)
+# kube-prometheus-stack (Monitoring)
 
-Using The Prometheus Operator all in one chart based by [kube-prometheus-stack](https://github.com/prometheus-community/helm-charts/tree/main/charts/kube-prometheus-stack)
+<!--description-start-->
+Prometheus Operator all-in-one stack with Prometheus, Alertmanager and Grafana.
+<!--description-end-->
+
+<!--header-start-->
+**Namespace:** `monitoring`  
+**Deployment:** Helm, [prometheus-community/kube-prometheus-stack](https://github.com/prometheus-community/helm-charts/tree/main/charts/kube-prometheus-stack)  
+**Web:** [prometheus-operator.dev](https://prometheus-operator.dev/)  
+<!--header-end-->
 
 <!--prometheus-port-forward-start-->
 ```sh

@@ -7,7 +7,7 @@ Personal Git Service see [gitea.io](https://gitea.io/en-us/).
 <!--header-start-->
 **Deployment:** Helm, [gitea/helm-chart](https://gitea.com/gitea/helm-chart)  
 **Terraform Provider:** [Lerentis/gitea](https://registry.terraform.io/providers/Lerentis/gitea/latest/docs)  
-**Web**:  [gitea.io](https://gitea.io/en-us/)
+**Web:**  [gitea.io](https://gitea.io/en-us/)
 <!--header-end-->
 
 

@@ -6,7 +6,7 @@
 
 <!--header-start-->
 **Deployment:**
-**Web**:
+**Web:**
 <!--header-end-->
 
 

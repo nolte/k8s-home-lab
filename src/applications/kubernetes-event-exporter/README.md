@@ -1,17 +1,11 @@
 # kubernetes-event-exporter
 
 <!--description-start-->
-
+Exports Kubernetes events to external sinks for observability and alerting.
 <!--description-end-->
 
-https://artifacthub.io/packages/helm/bitnami/
-
 <!--header-start-->
-**Namespace:** ``  
-**Web:** [kubernetes-event-exporter](https://github.com/resmoio/kubernetes-event-exporter)
+**Namespace:** `eventsbus`  
+**Deployment:** Helm, [bitnami/kubernetes-event-exporter](https://github.com/bitnami/charts/tree/main/bitnami/kubernetes-event-exporter)  
+**Web:** [resmoio/kubernetes-event-exporter](https://github.com/resmoio/kubernetes-event-exporter)  
 <!--header-end-->
-
-## User Access
-
-
-## Useful Commands

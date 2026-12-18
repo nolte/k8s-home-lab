@@ -1,9 +1,17 @@
-# mastodon
+# Mastodon
 
-Two Argo CD Applications:
+<!--description-start-->
+Federated social network server. Two Argo CD Applications:
 
 - `mastodon-backing`: PostgreSQL (CloudNativePG `Cluster`) and Valkey
 - `mastodon`: the Mastodon chart itself
+<!--description-end-->
+
+<!--header-start-->
+**Namespace:** `mastodon`  
+**Deployment:** Helm, [mastodon/mastodon](https://github.com/mastodon/chart) plus [valkey](https://github.com/valkey-io/valkey-helm) and CloudNativePG  
+**Web:** [joinmastodon.org](https://joinmastodon.org/)  
+<!--header-end-->
 
 ## Tasks
 

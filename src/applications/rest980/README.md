@@ -6,7 +6,7 @@ Rest API for the Vacuum Cleaner
 
 <!--header-start-->
 **Deployment:** [koalazak/rest980](https://hub.docker.com/r/koalazak/rest980) *wrapper from the [bjw-s/helm-charts](https://github.com/bjw-s/helm-charts/tree/main/charts/library/common) common chart*  
-**Web**: [koalazak/rest980](https://github.com/koalazak/rest980)  
+**Web:** [koalazak/rest980](https://github.com/koalazak/rest980)  
 <!--header-end-->
 
 ## Classic Secret
