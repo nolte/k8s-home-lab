@@ -9,6 +9,22 @@
       '/src/applications/.*/deploy/argocd/application.*\\.yaml/',
     ],
   },
+  // Disabled by default in Renovate.
+  'pre-commit': {
+    enabled: true,
+  },
+  pip_requirements: {
+    managerFilePatterns: [
+      '/(^|/)requirementsDocs\\.txt$/',
+    ],
+  },
+  // Plain manifests (Argo workflow templates, deployments) and chart templates.
+  kubernetes: {
+    managerFilePatterns: [
+      '/src/applications/.+/deploy/kustomize/.+\\.ya?ml$/',
+      '/src/applications/.+/deploy/.+/templates/.+\\.ya?ml$/',
+    ],
+  },
   customManagers: [
     {
       customType: 'regex',
@@ -31,6 +47,69 @@
         'image\\s*=\\s*"(?<depName>[^:"@]+):(?<currentValue>[^@"]+)@(?<currentDigest>sha256:[a-f0-9]+)"',
       ],
       datasourceTemplate: 'docker',
+    },
+    {
+      customType: 'regex',
+      description: 'Plain "image: repo:tag" in ArgoCD chart values files',
+      managerFilePatterns: [
+        '/src/applications/.+/deploy/chart-values/values-.+\\.ya?ml$/',
+      ],
+      matchStrings: [
+        'image:\\s*"?(?<depName>[^\\s:"@]+):(?<currentValue>[^\\s"@]+)"?',
+      ],
+      datasourceTemplate: 'docker',
+    },
+    {
+      customType: 'regex',
+      description: 'Provider pins inside terragrunt generate blocks',
+      managerFilePatterns: [
+        '/(^|/)terragrunt\\.hcl$/',
+      ],
+      matchStrings: [
+        'source\\s*=\\s*"(?<depName>[^"]+)"[^}]*?version\\s*=\\s*"(?<currentValue>\\d[^"]*)"',
+      ],
+      datasourceTemplate: 'terraform-provider',
+    },
+    {
+      customType: 'regex',
+      description: 'GitHub release manifests referenced from kustomize',
+      managerFilePatterns: [
+        '/(^|/)kustomization\\.ya?ml$/',
+      ],
+      matchStrings: [
+        'https://github\\.com/(?<depName>[^/\\s]+/[^/\\s]+)/releases/download/(?<currentValue>[^/\\s]+)/',
+      ],
+      datasourceTemplate: 'github-releases',
+    },
+    {
+      customType: 'regex',
+      description: 'Annotated pins: "# renovate: datasource=... depName=... [registryUrl=...]" above the value',
+      managerFilePatterns: [
+        '/\\.(tf|hcl)$/',
+      ],
+      matchStrings: [
+        '#\\s*renovate:\\s*datasource=(?<datasource>\\S+)\\s+depName=(?<depName>\\S+)(\\s+registryUrl=(?<registryUrl>\\S+))?\\s*\\n[^\\n]*?=\\s*"(?<currentValue>[^"]+)"',
+      ],
+    },
+  ],
+  packageRules: [
+    {
+      description: 'MinIO release tags (RELEASE.YYYY-MM-DDTHH-MM-SSZ)',
+      matchDatasources: ['docker'],
+      matchPackageNames: ['minio/minio'],
+      versioning: 'regex:^RELEASE\\.(?<major>\\d+)-(?<minor>\\d+)-(?<patch>\\d+)T(?<build>\\d+)-\\d+-\\d+Z$',
+    },
+    {
+      description: 'Terragrunt-generated providers and Talos: lock files need a manual "terragrunt init -upgrade", keep them out of the big group',
+      matchManagers: ['custom.regex'],
+      matchDatasources: ['terraform-provider'],
+      groupName: 'terragrunt providers',
+    },
+    {
+      matchManagers: ['custom.regex'],
+      matchPackageNames: ['siderolabs/talos'],
+      matchDatasources: ['github-releases'],
+      groupName: 'talos',
     },
   ],
 }

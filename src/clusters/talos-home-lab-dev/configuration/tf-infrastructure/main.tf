@@ -103,6 +103,7 @@ module "talos" {
     name = netbox_cluster.this.name
     #endpoint        = "192.168.178.161" #netbox_ip_address.this.ip_address #netbox_available_ip_address.homelab_ip_address.ip_address
     gateway         = "192.168.178.1"
+    # renovate: datasource=github-releases depName=siderolabs/talos
     talos_version   = "v1.9.5"
     proxmox_cluster = var.proxmox_node
     ip_range_id     = netbox_ip_range.this.id

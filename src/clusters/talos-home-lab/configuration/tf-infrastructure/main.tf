@@ -14,6 +14,7 @@ module "talos" {
     name            = "smart-home-02"
     endpoint        = "192.168.178.130"
     gateway         = "192.168.178.1"
+    # renovate: datasource=github-releases depName=siderolabs/talos
     talos_version   = "v1.9.5"
     proxmox_cluster = "pve"
   }

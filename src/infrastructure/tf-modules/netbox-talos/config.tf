@@ -15,6 +15,7 @@ data "helm_template" "argocd" {
   kube_version     = "1.31.1"
   repository       = "https://argoproj.github.io/argo-helm"
   chart            = "argo-cd"
+  # renovate: datasource=helm depName=argo-cd registryUrl=https://argoproj.github.io/argo-helm
   version          = "7.7.7"
   namespace        = "argocd"
   validate         = false
