@@ -94,22 +94,44 @@
   ],
   packageRules: [
     {
-      description: 'MinIO release tags (RELEASE.YYYY-MM-DDTHH-MM-SSZ)',
-      matchDatasources: ['docker'],
-      matchPackageNames: ['minio/minio'],
-      versioning: 'regex:^RELEASE\\.(?<major>\\d+)-(?<minor>\\d+)-(?<patch>\\d+)T(?<build>\\d+)-\\d+-\\d+Z$',
+      description: 'Only images: apiVersion bumps would not migrate the manifest schema',
+      matchDatasources: ['kubernetes-api'],
+      enabled: false,
     },
     {
-      description: 'Terragrunt-generated providers and Talos: lock files need a manual "terragrunt init -upgrade", keep them out of the big group',
+      description: 'Terragrunt-generated providers: lock files need a manual "terragrunt init -upgrade", keep them out of the big group',
       matchManagers: ['custom.regex'],
       matchDatasources: ['terraform-provider'],
       groupName: 'terragrunt providers',
     },
+    // The rules below only create a PR once approved in the Dependency Dashboard.
     {
-      matchManagers: ['custom.regex'],
+      description: 'Talos OS version and Talos provider together: a bump can regenerate machine secrets / configs of the production clusters',
       matchPackageNames: ['siderolabs/talos'],
-      matchDatasources: ['github-releases'],
       groupName: 'talos',
+      dependencyDashboardApproval: true,
+    },
+    {
+      description: 'ArgoCD chart rendered into the Talos machine config',
+      matchFileNames: ['src/infrastructure/tf-modules/**'],
+      matchDatasources: ['helm'],
+      groupName: 'talos bootstrap argo-cd',
+      dependencyDashboardApproval: true,
+    },
+    {
+      description: 'Terraform/Terragrunt in Argo workflows: new versions can break the CLI or upgrade the state format',
+      matchDatasources: ['docker'],
+      matchPackageNames: ['hashicorp/terraform', 'alpine/terragrunt'],
+      groupName: 'workflow terraform tooling',
+      dependencyDashboardApproval: true,
+    },
+    {
+      description: 'MinIO release tags (RELEASE.YYYY-MM-DDTHH-MM-SSZ); check operator compatibility before upgrading',
+      matchDatasources: ['docker'],
+      matchPackageNames: ['minio/minio'],
+      versioning: 'regex:^RELEASE\\.(?<major>\\d+)-(?<minor>\\d+)-(?<patch>\\d+)T(?<build>\\d+)-\\d+-\\d+Z$',
+      groupName: 'minio',
+      dependencyDashboardApproval: true,
     },
   ],
 }
