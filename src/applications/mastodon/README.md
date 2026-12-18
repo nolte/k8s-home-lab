@@ -5,6 +5,18 @@ Two Argo CD Applications:
 - `mastodon-backing`: PostgreSQL (CloudNativePG `Cluster`) and Valkey
 - `mastodon`: the Mastodon chart itself
 
+## Tasks
+
+Defined in [`Taskfile.yml`](./Taskfile.yml), included in the root Taskfile as `mastodon:`.
+
+<!--tasks-start-->
+| Task | Purpose |
+|------|---------|
+| `task mastodon:recreate` | Recreate the kind cluster with a plain Argo CD (`platform:recreate-base`), then run `mastodon:secrets` and `mastodon:serviceset`. |
+| `task mastodon:secrets` | Create the `mastodon` namespace and the `mastodon-secrets` secret with generated values; keeps an existing secret. |
+| `task mastodon:serviceset` | Apply the CloudNativePG and Mastodon Applications (`src/clusters/kind-local-mastodon`) to the current cluster. Needs Argo CD and the secret; kind settings only. |
+<!--tasks-end-->
+
 ## Local kind cluster
 
 `src/clusters/kind-local-mastodon` runs this on plain Argo CD: no ingress
@@ -18,7 +30,7 @@ The Applications read `master` of this repository, so push changes first.
 1. Create the cluster, the `mastodon-secrets` secret and the Applications:
 
    ```sh
-   task platform:recreate-mastodon
+   task mastodon:recreate
    ```
 
 2. Wait until everything runs. The `mastodon-db-prepare` job fails a few
@@ -71,7 +83,7 @@ generates `mastodon-postgresql-app`.
 
 The VAPID keys are a P-256 key pair, not random bytes; generate them with
 `bundle exec rake mastodon:webpush:generate_vapid_key` in the Mastodon image
-(or see the `mastodon-secrets` task in `.taskfiles/platform.yml`).
+(or see the `secrets` task in `Taskfile.yml`).
 
 ```
 kubectl create namespace mastodon

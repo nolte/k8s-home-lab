@@ -53,84 +53,6 @@ tasks:
         vars:
           SCREEN_PLAY_CONFIGMAP_NAME: screenplay-devops-services
 
-  recreate-mastodon:
-    desc: Recreate a minimal cluster with Argo CD and Mastodon only.
-    cmds:
-      - task: kind:recreate
-      - task: k8s:bootstrap
-      - kubectl wait --for=condition=established --timeout=120s crd/applications.argoproj.io
-      - kubectl -n argocd rollout status deployment/argocd-repo-server --timeout=240s
-      - task: mastodon-secrets
-      - task: serviceset-mastodon
-
-  serviceset-mastodon:
-    desc: Apply the Mastodon Applications (no screenplay workflow needed).
-    cmds:
-      - |
-        kustomize build {{.GIT_ROOT}}/src/clusters/kind-local-mastodon --load-restrictor LoadRestrictionsNone \
-          | kubectl apply -n argocd -f -
-
-  mastodon-secrets:
-    desc: Create the mastodon namespace and its secret, unless the secret exists.
-    cmds:
-      - |
-        kubectl create namespace mastodon --dry-run=client -o yaml | kubectl apply -f -
-        if kubectl -n mastodon get secret mastodon-secrets >/dev/null 2>&1; then
-          echo "secret mastodon/mastodon-secrets exists, keeping it"
-          exit 0
-        fi
-
-        # VAPID needs a P-256 key pair, urlsafe base64 of the raw key bytes
-        # (same format as `rake mastodon:webpush:generate_vapid_key`).
-        key="$(mktemp)"
-        openssl ecparam -name prime256v1 -genkey -noout -out "$key"
-        vapid_private="$(openssl ec -in "$key" -outform DER 2>/dev/null | tail -c +8 | head -c 32 | base64 -w0 | tr '/+' '_-')"
-        vapid_public="$(openssl ec -in "$key" -pubout -outform DER 2>/dev/null | tail -c 65 | base64 -w0 | tr '/+' '_-')"
-        rm -f "$key"
-
-        kubectl create secret generic mastodon-secrets \
-          -n mastodon \
-          --from-literal=secret-key-base="$(openssl rand -hex 64)" \
-          --from-literal=vapid-private-key="$vapid_private" \
-          --from-literal=vapid-public-key="$vapid_public" \
-          --from-literal=are-primary-key="$(openssl rand -hex 32)" \
-          --from-literal=are-deterministic-key="$(openssl rand -hex 32)" \
-          --from-literal=are-derivation-salt="$(openssl rand -hex 32)" \
-          --from-literal=redis-password="$(openssl rand -hex 32)"
-
-  recreate-coder:
-    desc: Recreate a minimal cluster with Argo CD and Coder only.
-    cmds:
-      - task: kind:recreate
-      - task: k8s:bootstrap
-      - kubectl wait --for=condition=established --timeout=120s crd/applications.argoproj.io
-      - kubectl -n argocd rollout status deployment/argocd-repo-server --timeout=240s
-      - task: serviceset-coder
-
-  serviceset-coder:
-    desc: Apply the Coder Applications (no screenplay workflow needed).
-    cmds:
-      - |
-        kustomize build {{.GIT_ROOT}}/src/clusters/kind-local-coder --load-restrictor LoadRestrictionsNone \
-          | kubectl apply -n argocd -f -
-
-  coder-template-push:
-    desc: Push the versioned Coder template (needs CODER_SESSION_TOKEN).
-    requires:
-      vars: [CODER_SESSION_TOKEN]
-    vars:
-      TEMPLATE: '{{.TEMPLATE | default "portfolio"}}'
-      POD:
-        sh: kubectl -n coder get pod -l app.kubernetes.io/name=coder -o jsonpath='{.items[0].metadata.name}'
-    cmds:
-      - kubectl -n coder exec {{.POD}} -- rm -rf /tmp/template-{{.TEMPLATE}}
-      - kubectl -n coder cp {{.GIT_ROOT}}/src/applications/coder/templates/{{.TEMPLATE}} {{.POD}}:/tmp/template-{{.TEMPLATE}}
-      - |
-        kubectl -n coder exec {{.POD}} -- env \
-          CODER_URL=http://localhost:8080 \
-          CODER_SESSION_TOKEN="{{.CODER_SESSION_TOKEN}}" \
-          coder templates push {{.TEMPLATE}} -d /tmp/template-{{.TEMPLATE}} --yes
-
   serviceset:
     cmds:
     - |
@@ -164,6 +86,14 @@ tasks:
       argocd --core app wait argocd/seed-job
 
     #silent: true
+
+  recreate-base:
+    desc: Recreate the kind cluster with a plain Argo CD (no seed job, no screenplay).
+    cmds:
+      - task: kind:recreate
+      - task: k8s:bootstrap
+      - kubectl wait --for=condition=established --timeout=120s crd/applications.argoproj.io
+      - kubectl -n argocd rollout status deployment/argocd-repo-server --timeout=240s
 
   recreate:
     desc: recreate

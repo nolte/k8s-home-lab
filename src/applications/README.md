@@ -30,6 +30,7 @@ All applications follow one reusable folder layout, so different kinds of servic
 ├─📁 image                      # (optional) Sources for building a custom container image
 │ └─📝 Dockerfile               #
 ├─📁 scripts                    # (optional) Helper scripts
+├─📝 Taskfile.yml               # (optional) Application-specific tasks, included as `<application>:`
 └─📝 README.md                  # (optional) Application-specific documentation
 ```
 
@@ -45,5 +46,6 @@ All applications follow one reusable folder layout, so different kinds of servic
 | `workflows`               | [Argo WorkflowTemplates](https://argoproj.github.io/argo-workflows/workflow-templates/) for recurring operational tasks of the application, e.g. firmware builds or ArgoCD application management.         |
 | `image`                   | A `Dockerfile` and related sources for building a custom container image.                                                                                                                                  |
 | `scripts`                 | Helper scripts used by the application or its configuration.                                                                                                                                               |
+| `Taskfile.yml`            | [Task](https://taskfile.dev/) targets for this application (e.g. a dedicated kind cluster, template uploads), included in the root `Taskfile.yml` under the application name.                       |
 | `README.md`               | The application-specific documentation.                                                                                                                                                                    |
 <!--structure-end-->

@@ -1,0 +1,49 @@
+---
+version: '3'
+
+# Coder tasks, included from the root Taskfile as `coder:`.
+# Cluster lifecycle (kind, Argo CD bootstrap) stays in `platform:`.
+
+tasks:
+
+  recreate:
+    desc: Recreate a minimal kind cluster with Argo CD and Coder only.
+    cmds:
+      - task: :platform:recreate-base
+      - task: serviceset
+
+  serviceset:
+    desc: Apply the CloudNativePG and Coder Applications to the current cluster (kind overlay, needs Argo CD).
+    cmds:
+      - |
+        kustomize build {{.GIT_ROOT}}/src/clusters/kind-local-coder --load-restrictor LoadRestrictionsNone \
+          | kubectl apply -n argocd -f -
+
+  template-push:
+    desc: Push a versioned Coder template (needs CODER_SESSION_TOKEN, TEMPLATE defaults to portfolio).
+    # The token is read from the environment by the shell, so the commands
+    # Task prints don't contain it.
+    requires:
+      vars: [CODER_SESSION_TOKEN]
+    env:
+      CODER_SESSION_TOKEN: '{{.CODER_SESSION_TOKEN}}'
+    vars:
+      TEMPLATE: '{{.TEMPLATE | default "portfolio"}}'
+      POD:
+        sh: kubectl -n coder get pod -l app.kubernetes.io/name=coder -o jsonpath='{.items[0].metadata.name}'
+    cmds:
+      - kubectl -n coder exec {{.POD}} -- rm -rf /tmp/template-{{.TEMPLATE}}
+      - kubectl -n coder cp {{.GIT_ROOT}}/src/applications/coder/templates/{{.TEMPLATE}} {{.POD}}:/tmp/template-{{.TEMPLATE}}
+      - |
+        kubectl -n coder exec {{.POD}} -- env \
+          CODER_URL=http://localhost:8080 \
+          CODER_SESSION_TOKEN="$CODER_SESSION_TOKEN" \
+          coder templates push {{.TEMPLATE}} -d /tmp/template-{{.TEMPLATE}} --yes
+      # Schedule of the cluster-admin template (specs/cluster-admin-workspace.md,
+      # L1): stop after one idle hour. Kept here so that Git stays the source.
+      - |
+        [ "{{.TEMPLATE}}" = cluster-admin ] || exit 0
+        kubectl -n coder exec {{.POD}} -- env \
+          CODER_URL=http://localhost:8080 \
+          CODER_SESSION_TOKEN="$CODER_SESSION_TOKEN" \
+          coder templates edit cluster-admin --default-ttl 1h --activity-bump 1h --yes
