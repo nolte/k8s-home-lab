@@ -7,8 +7,8 @@ Use [netbox-community/netbox](https://github.com/netbox-community/netbox), for k
 <!--header-start-->
 **Deployment:** Helm, [netbox-community/netbox-chart/](https://github.com/netbox-community/netbox-chart/)  
 **Terraform Provider:** [e-breuninger/terraform-provider-netbox](https://github.com/e-breuninger/terraform-provider-netbox)  
-**Promehteus SD**: [FlxPeters/netbox-plugin-prometheus-sd](https://github.com/FlxPeters/netbox-plugin-prometheus-sd)  
-**Web**: [netbox.readthedocs.io](https://netbox.readthedocs.io/en/stable/)  
+**Prometheus SD**: [FlxPeters/netbox-plugin-prometheus-sd](https://github.com/FlxPeters/netbox-plugin-prometheus-sd)  
+**Web:** [netbox.readthedocs.io](https://netbox.readthedocs.io/en/stable/)  
 **Ansible Inventory**: [docs.ansible.com](https://docs.ansible.com/ansible/latest/collections/netbox/netbox/nb_inventory_inventory.html)
 <!--header-end-->
 

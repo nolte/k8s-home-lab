@@ -1,17 +1,11 @@
-# kubernetes-event-exporter
+# Trino
 
 <!--description-start-->
-
+Distributed SQL query engine for big data analytics.
 <!--description-end-->
 
-https://artifacthub.io/packages/helm/bitnami/
-
 <!--header-start-->
-**Namespace:** ``  
-**Web:** [kubernetes-event-exporter](https://github.com/resmoio/kubernetes-event-exporter)
+**Namespace:** `eventsbus`  
+**Deployment:** Helm, [trinodb/trino](https://github.com/trinodb/charts/tree/main/charts/trino)  
+**Web:** [trino.io](https://trino.io/)  
 <!--header-end-->
-
-## User Access
-
-
-## Useful Commands

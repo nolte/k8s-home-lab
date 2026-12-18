@@ -11,7 +11,7 @@ Application `coder` with three sources:
 
 <!--header-start-->
 **Deployment:** Helm, [coder/coder](https://github.com/coder/coder/tree/main/helm/coder) plus CloudNativePG  
-**Web**: [coder.com/docs](https://coder.com/docs)  
+**Web:** [coder.com/docs](https://coder.com/docs)  
 <!--header-end-->
 
 CNPG generates `coder-postgresql-app`; Coder reads its connection URL from the

@@ -1,4 +1,13 @@
+# Mistral AI
 
+<!--description-start-->
+Notes for running Mistral models locally with vLLM or llama.cpp; not deployed by Argo CD.
+<!--description-end-->
+
+<!--header-start-->
+**Deployment:** none, manual `docker run` commands below  
+**Web:** [mistral.ai](https://mistral.ai/)  
+<!--header-end-->
 
 ```
 docker run --runtime nvidia --gpus all \

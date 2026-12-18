@@ -6,7 +6,7 @@ keeps the cluster in sync ...
 
 <!--header-start-->
 **Deployment:** Helm, [argoproj/argo-helm](https://github.com/argoproj/argo-helm/tree/main/charts/argo-workflows)  
-**Web**: [argo-workflows](https://argo-workflows.readthedocs.io/en/latest/)  
+**Web:** [argo-workflows](https://argo-workflows.readthedocs.io/en/latest/)  
 <!--header-end-->
 
 
