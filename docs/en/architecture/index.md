@@ -16,7 +16,7 @@ Here we will describe the basic file structure of the project.
 | `docs`                     | Folder for [mkdocs](https://www.mkdocs.org/) based documentation.            |
 | `hack`                     | Useful scripts for local Cluster Bootstrapping.                              |
 | `src/applications`         | Preconfigured ArgoCD [Applications](./application-deployment/index.md), for deploy different type of Services.    |
-| `src/bundles`              | Will Be combine a different set of Services, into one "Product".             |
+| `src/bundles`              | Will Be combine a different set of Services, into one "Product"; rolled out step by step by a [Screenplay](./screenplay/index.md). |
 | `src/clusters`             | Represent the Different Clusters with the different Service Set for each one. |
 | `src/kustomization-common` | Reusable Kustomize overlays, like Namespace Handling etc.                   |
 | `src/terraground-common`   | Shared Terragrunt Configs, like state-file Handling or Module Versions.      |
