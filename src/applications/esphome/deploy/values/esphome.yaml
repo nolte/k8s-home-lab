@@ -59,7 +59,7 @@ controllers:
         # https://hub.docker.com/r/esphome/esphome/tags
         image:
           repository: docker.io/esphome/esphome
-          tag: 2026.12.1
+          tag: 2026.12.2
 service:
   main:
     controller: main
