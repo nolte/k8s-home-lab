@@ -10,7 +10,7 @@ spec:
   sources:
   -
     repoURL: https://stefanprodan.github.io/podinfo
-    targetRevision: 7.0.0
+    targetRevision: 7.1.0
     chart: podinfo
     helm:
       releaseName: podinfo
