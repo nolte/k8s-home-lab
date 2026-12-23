@@ -37,7 +37,7 @@ locals {
 
   # Pinned by digest: every start runs the same image, in admin mode with
   # the cluster-admin token. Renovate updates the digest.
-  image = "ghcr.io/nolte/vscode-devcontainers/devops:latest@sha256:73fbe417541f70993d2c3c1d242929256cf16f68c911a1ac97e25408146304ca"
+  image = "ghcr.io/nolte/vscode-devcontainers/devops:latest@sha256:c277b4c87ad3248a875dcd750f64a20cbd0fabf31d944b83ff3ae83eb80d20fe"
 
   # access parameter -> service account of the pod (admin-rbac.yaml).
   service_accounts = {

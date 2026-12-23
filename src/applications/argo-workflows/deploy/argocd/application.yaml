@@ -59,7 +59,7 @@ spec:
       - $values/src/applications/argo-workflows/deploy/values/argo-workflows.yaml
     chart: argo-workflows
     repoURL: https://argoproj.github.io/argo-helm
-    targetRevision: 2.0.22
+    targetRevision: 2.0.23
   - repoURL: https://github.com/nolte/k8s-home-lab.git
     targetRevision: master
     ref: values
