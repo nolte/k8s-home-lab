@@ -10,7 +10,7 @@ spec:
   sources:
     - chart: proxmox-csi-plugin
       repoURL: ghcr.io/sergelogvinov/charts
-      targetRevision: 0.5.18
+      targetRevision: 0.5.19
 
       helm:
         releaseName: proxmox-csi-plugin
