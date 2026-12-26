@@ -11,7 +11,7 @@ spec:
     - chart: zigbee2mqtt
       # https://github.com/truecharts/charts/blob/master/charts/stable/zigbee2mqtt/values.yaml
       repoURL: oci.trueforge.org/truecharts
-      targetRevision: 18.2.0
+      targetRevision: 18.3.0
       helm:
         releaseName: zigbee2mqtt
         valueFiles:

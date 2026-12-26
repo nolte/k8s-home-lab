@@ -86,7 +86,7 @@ controllers:
         image:
           # https://www.music-assistant.io/installation/#docker-image
           repository: ghcr.io/music-assistant/server
-          tag: 2.11.1
+          tag: 2.11.2
         probes:
           liveness:
             enabled: true
