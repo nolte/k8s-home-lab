@@ -16,7 +16,7 @@ spec:
           - $values/src/applications/kamerplanter/deploy/values/projectcontour-mixin.yaml
     - path: .
       repoURL: oci://ghcr.io/nolte/charts/kamerplanter
-      targetRevision: 0.6.0
+      targetRevision: 0.6.1
 
       helm:
         # IMAGE PINNING INVARIANT (nolte/kamerplanter#1210, #1025, #1024).
