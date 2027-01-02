@@ -1,0 +1,25 @@
+name: Release Drafter Autolabel
+
+# Gives every pull request the type label its Conventional-Commits title
+# implies, so release notes file it under one category.
+#
+# `pull_request`, not `pull_request_target`: the latter needs an Actions event
+# policy in a public repository. A fork gets a read-only token here, so its
+# pull requests are skipped and need the label by hand.
+on:
+  pull_request:
+    types: [opened, reopened, edited]
+
+permissions:
+  contents: read
+
+jobs:
+  autolabel:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    # Every scope the called workflow declares, or the run doesn't start.
+    permissions:
+      contents: read
+      pull-requests: write # adds and removes type labels
+    uses: nolte/gh-plumbing/.github/workflows/reusable-release-drafter-autolabel.yml@94c5df1f51f86827506525832da86a8ff89a2877 # v4.0.0
+    secrets:
+      token: ${{ secrets.GITHUB_TOKEN }}
