@@ -20,6 +20,6 @@ jobs:
     permissions:
       contents: read
       pull-requests: write # adds and removes type labels
-    uses: nolte/gh-plumbing/.github/workflows/reusable-release-drafter-autolabel.yml@94c5df1f51f86827506525832da86a8ff89a2877 # v4.0.0
+    uses: nolte/gh-plumbing/.github/workflows/reusable-release-drafter-autolabel.yml@fdb5f6073c92d2622debadc0ea9da2c088aa5412 # v4.1.0
     secrets:
       token: ${{ secrets.GITHUB_TOKEN }}
